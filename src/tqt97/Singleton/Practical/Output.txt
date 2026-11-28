@@ -1,0 +1,4 @@
+2018-06-04: Đã bắt đầu!
+2018-06-04: Logger chỉ có một instance.
+2018-06-04: Config Singleton cũng hoạt động đúng.
+2018-06-04: Đã kết thúc!
