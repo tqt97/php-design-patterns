@@ -1,0 +1,7 @@
+Invoker: Có ai muốn tôi làm việc gì trước khi bắt đầu không?
+SimpleCommand: Tôi có thể làm việc đơn giản như in (Chào!)
+Invoker: ...đang thực hiện việc rất quan trọng...
+Invoker: Có ai muốn tôi làm việc gì sau khi hoàn tất không?
+ComplexCommand: Tác vụ phức tạp nên do một Receiver object xử lý.
+Receiver: Đang xử lý (Gửi email.)
+Receiver: Cũng đang xử lý (Lưu báo cáo.)

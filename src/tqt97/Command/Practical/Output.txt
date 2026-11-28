@@ -1,0 +1,11 @@
+WebScrapingCommand: Đã tải https://www.imdb.com/feature/genre/
+IMDBGenresScrapingCommand: Đã tìm thấy 14 thể loại.
+WebScrapingCommand: Đã tải https://www.imdb.com/search/title?genres=comedy
+IMDBGenrePageScrapingCommand: Đã tìm thấy 50 bộ phim.
+WebScrapingCommand: Đã tải https://www.imdb.com/search/title?genres=sci-fi
+IMDBGenrePageScrapingCommand: Đã tìm thấy 50 bộ phim.
+WebScrapingCommand: Đã tải https://www.imdb.com/search/title?genres=horror
+IMDBGenrePageScrapingCommand: Đã tìm thấy 50 bộ phim.
+WebScrapingCommand: Đã tải https://www.imdb.com/search/title?genres=romance
+IMDBGenrePageScrapingCommand: Đã tìm thấy 50 bộ phim.
+...
