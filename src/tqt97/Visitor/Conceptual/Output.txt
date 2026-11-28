@@ -1,0 +1,7 @@
+Client code làm việc với mọi Visitor qua interface Visitor cơ sở:
+A + ConcreteVisitor1
+B + ConcreteVisitor1
+
+Nhờ đó cùng client code có thể làm việc với nhiều loại Visitor:
+A + ConcreteVisitor2
+B + ConcreteVisitor2

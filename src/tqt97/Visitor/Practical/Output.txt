@@ -1,0 +1,50 @@
+Client: Tôi có thể in báo cáo cho toàn công ty:
+
+SuperStarDevelopment (USD550,000.00)
+
+--Mobile Development (USD351,000.00)
+
+    $100,000.00 Albert Falmore (nhà thiết kế)
+    $100,000.00 Ali Halabay (lập trình viên)
+    $90,000.00 Sarah Konor (lập trình viên)
+    $31,000.00 Monica Ronaldino (kỹ sư QA)
+    $30,000.00 James Smith (kỹ sư QA)
+
+--Tech Support (USD199,000.00)
+
+    $70,000.00 Larry Ulbrecht (giám sát)
+    $30,000.00 Elton Pale (nhân viên vận hành)
+    $30,000.00 Rajeet Kumar (nhân viên vận hành)
+    $34,000.00 John Burnovsky (nhân viên vận hành)
+    $35,000.00 Sergey Korolev (nhân viên vận hành)
+
+
+Client: ...hoặc cho các đối tượng khác nhau chẳng hạn như nhân viên, phòng ban hoặc toàn công ty:
+
+$35,000.00 Một nhân viên (nhân viên vận hành)
+
+Tech Support (USD199,000.00)
+
+   $70,000.00 Larry Ulbrecht (giám sát)
+   $30,000.00 Elton Pale (nhân viên vận hành)
+   $30,000.00 Rajeet Kumar (nhân viên vận hành)
+   $34,000.00 John Burnovsky (nhân viên vận hành)
+   $35,000.00 Sergey Korolev (nhân viên vận hành)
+
+SuperStarDevelopment (USD550,000.00)
+
+--Mobile Development (USD351,000.00)
+
+   $100,000.00 Albert Falmore (nhà thiết kế)
+   $100,000.00 Ali Halabay (lập trình viên)
+   $90,000.00 Sarah Konor (lập trình viên)
+   $31,000.00 Monica Ronaldino (kỹ sư QA)
+   $30,000.00 James Smith (kỹ sư QA)
+
+--Tech Support (USD199,000.00)
+
+   $70,000.00 Larry Ulbrecht (giám sát)
+   $30,000.00 Elton Pale (nhân viên vận hành)
+   $30,000.00 Rajeet Kumar (nhân viên vận hành)
+   $34,000.00 John Burnovsky (nhân viên vận hành)
+   $35,000.00 Sergey Korolev (nhân viên vận hành)
