@@ -1,0 +1,6 @@
+Facade khởi tạo các subsystem:
+Subsystem1: Sẵn sàng!
+Subsystem2: Chuẩn bị!
+Facade yêu cầu các subsystem thực hiện thao tác:
+Subsystem1: Bắt đầu!
+Subsystem2: Khai hỏa!
