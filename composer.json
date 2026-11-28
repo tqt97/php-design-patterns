@@ -1,0 +1,20 @@
+{
+    "name": "tqt97/design-patterns-php",
+    "description": "Ví dụ PHP minh họa các mẫu thiết kế GoF",
+    "authors": [
+        {
+            "name": "tqt97"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "php": "^8.0"
+    },
+    "require-dev": {
+        "squizlabs/php_codesniffer": "^3.13"
+    },
+    "scripts": {
+        "codestyle:check": "phpcs -p -s -n --standard=PSR12 src",
+        "codestyle:fix": "phpcbf --standard=PSR12 src"
+    }
+}

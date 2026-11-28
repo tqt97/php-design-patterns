@@ -1,0 +1,39 @@
+# Dependencies
+/vendor/
+/composer.phar
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and editor files
+/.idea/
+/.vscode/*
+!/.vscode/settings.json
+!/.vscode/tasks.json
+!/.vscode/launch.json
+!/.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# PHP test, analysis, and coverage caches
+/.phpunit.cache/
+/.phpunit.result.cache
+/.php-cs-fixer.cache
+/.phpstan/
+/coverage/
+/build/
+
+# Databases created by demos
+/src/tqt97/Command/Practical/commands.sqlite
+
+# Generated demo artifacts
+/src/tqt97/Observer/Practical/log.txt
+/src/tqt97/Mediator/Practical/log.txt
