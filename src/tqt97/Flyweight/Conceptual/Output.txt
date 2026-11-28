@@ -1,0 +1,23 @@
+
+FlyweightFactory: Hiện có 5 Flyweight:
+Chevrolet_Camaro2018_hồng
+Mercedes Benz_C300_đen
+Mercedes Benz_C500_đỏ
+BMW_M5_đỏ
+BMW_X6_trắng
+
+Client: Đang thêm xe vào database.
+FlyweightFactory: Tái sử dụng Flyweight hiện có.
+Flyweight: Trạng thái dùng chung (["BMW","M5","đỏ"]) và trạng thái riêng (["CL234IR","James Doe"]).
+
+Client: Đang thêm xe vào database.
+FlyweightFactory: Không tìm thấy Flyweight, đang tạo mới.
+Flyweight: Trạng thái dùng chung (["BMW","X1","đỏ"]) và trạng thái riêng (["CL234IR","James Doe"]).
+
+FlyweightFactory: Hiện có 6 Flyweight:
+Chevrolet_Camaro2018_hồng
+Mercedes Benz_C300_đen
+Mercedes Benz_C500_đỏ
+BMW_M5_đỏ
+BMW_X6_trắng
+BMW_X1_đỏ

@@ -1,0 +1,16 @@
+Client: Cùng xem dữ liệu trong "cats.csv".
+CatDataBase: Đã thêm mèo (Steve, Bengal).
+CatDataBase: Đã thêm mèo (Siri, Mèo lông ngắn nhà).
+CatDataBase: Đã thêm mèo (Fluffy, Maine Coon).
+
+Client: Tìm mèo có tên "Siri".
+= Siri =
+Tuổi: 2
+Chủ nuôi: Alexander Shvets
+Giống: Mèo lông ngắn nhà
+Ảnh: /cats/domestic-sh.jpg
+Màu sắc: Đen
+Hoa văn: Một màu
+
+Client: Tìm mèo có tên "Bob".
+CatDataBase: Không tìm thấy kết quả phù hợp.
