@@ -1,0 +1,9 @@
+Duyệt xuôi:
+Thứ nhất
+Thứ hai
+Thứ ba
+
+Duyệt ngược:
+Thứ ba
+Thứ hai
+Thứ nhất
