@@ -1,0 +1,9 @@
+Product cơ bản tiêu chuẩn:
+Các phần của Product: PartA1
+
+Product tiêu chuẩn đầy đủ tính năng:
+Các phần của Product: PartA1, PartB1, PartC1
+
+Product tùy chỉnh:
+Các phần của Product: PartA1, PartC1
+

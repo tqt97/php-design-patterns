@@ -1,0 +1,5 @@
+Thử Query Builder cho MySQL:
+SELECT name, email, password FROM users WHERE age > '18' AND age < '30' LIMIT 10, 20;
+
+Thử Query Builder cho PostgreSQL:
+SELECT name, email, password FROM users WHERE age > '18' AND age < '30' LIMIT 20 OFFSET 10;
