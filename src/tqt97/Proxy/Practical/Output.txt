@@ -1,0 +1,10 @@
+Chạy client code với RealSubject:
+Đang tải tệp từ Internet.
+Đã tải bytes: 1270
+Đang tải tệp từ Internet.
+Đã tải bytes: 1270
+
+Chạy cùng client code với Proxy:
+CacheProxy MISS. Đang tải tệp từ Internet.
+Đã tải bytes: 1270
+CacheProxy HIT. Đang lấy kết quả từ cache.

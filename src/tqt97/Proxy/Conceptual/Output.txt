@@ -1,0 +1,7 @@
+Client: Chạy client code với RealSubject:
+RealSubject: Đang xử lý yêu cầu.
+
+Client: Chạy cùng client code với Proxy:
+Proxy: Đang kiểm tra quyền trước khi gửi yêu cầu thật.
+RealSubject: Đang xử lý yêu cầu.
+Proxy: Đang ghi log thời điểm yêu cầu.
