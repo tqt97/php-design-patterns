@@ -1,0 +1,8 @@
+Client: Tôi nhận được component đơn giản:
+RESULT: Leaf
+
+Client: Bây giờ tôi nhận được cây Composite:
+RESULT: Branch(Branch(Leaf+Leaf)+Branch(Leaf))
+
+Client: Tôi không cần kiểm tra lớp component ngay cả khi quản lý cây:
+RESULT: Branch(Branch(Leaf+Leaf)+Branch(Leaf)+Leaf)

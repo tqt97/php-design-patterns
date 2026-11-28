@@ -1,0 +1,13 @@
+<form action="/product/add">
+<h3>Thêm sản phẩm</h3>
+<label for="name">Tên</label>
+<input name="name" type="text" value="Apple MacBook">
+<label for="description">Mô tả</label>
+<input name="description" type="text" value="Một chiếc laptop khá tốt.">
+<fieldset><legend>Ảnh sản phẩm</legend>
+<label for="caption">Chú thích</label>
+<input name="caption" type="text" value="Ảnh mặt trước.">
+<label for="image">Hình ảnh</label>
+<input name="image" type="file" value="photo1.png">
+</fieldset>
+</form>
