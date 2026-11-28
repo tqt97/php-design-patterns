@@ -1,0 +1,20 @@
+Tên người dùng:
+> neo
+Mật khẩu:
+> 123123
+Thông điệp:
+> Ma trận là gì?
+
+Chọn mạng xã hội để đăng thông điệp:
+1 - Facebook
+2 - Twitter
+> 1
+
+Đang kiểm tra thông tin xác thực...
+Tên: neo
+Mật khẩu: ******
+.....
+
+Facebook: 'neo' đã đăng nhập thành công.
+Facebook: 'neo' đã đăng 'Ma trận là gì?'.
+Facebook: 'neo' đã đăng xuất.

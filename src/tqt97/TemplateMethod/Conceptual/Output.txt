@@ -1,0 +1,14 @@
+Cùng client code có thể làm việc với các lớp con khác nhau:
+AbstractClass: Tôi thực hiện phần lớn công việc
+ConcreteClass1: Đã triển khai Operation1
+AbstractClass: Nhưng tôi cho phép lớp con ghi đè một số thao tác
+ConcreteClass1: Đã triển khai Operation2
+AbstractClass: Dù sao tôi vẫn thực hiện phần lớn công việc
+
+Cùng client code có thể làm việc với các lớp con khác nhau:
+AbstractClass: Tôi thực hiện phần lớn công việc
+ConcreteClass2: Đã triển khai Operation1
+AbstractClass: Nhưng tôi cho phép lớp con ghi đè một số thao tác
+ConcreteClass2: Đã ghi đè Hook1
+ConcreteClass2: Đã triển khai Operation2
+AbstractClass: Dù sao tôi vẫn thực hiện phần lớn công việc
