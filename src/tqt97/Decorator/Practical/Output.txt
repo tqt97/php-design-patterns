@@ -1,0 +1,38 @@
+Website hiển thị bình luận không lọc (không an toàn):
+Xin chào! Bài viết hay!
+Hãy ghé thăm <a href='https://example.invalid/'>trang chủ</a>.
+<script src="https://example.invalid/script.js">
+  performXSSAttack();
+</script>
+
+
+
+Website hiển thị văn bản thuần đã escape HTML:
+Xin chào! Bài viết hay!
+Hãy ghé thăm trang chủ.
+
+  performXSSAttack();
+
+
+
+Website hiển thị bài đăng diễn đàn không lọc và định dạng (không an toàn, khó đọc):
+# Chào mừng
+
+Đây là bài đăng đầu tiên của tôi trên diễn đàn **tuyệt đẹp** forum.
+
+<script src="https://example.invalid/script.js">
+  performXSSAttack();
+</script>
+
+
+
+Website hiển thị bài đăng diễn đàn sau khi chuyển đổi cú pháp Markdown (HTML đầu vào đã escape; không dùng làm bộ lọc XSS):
+<h1>Chào mừng</h1>
+
+<p>Đây là bài đăng đầu tiên của tôi trên diễn đàn <strong>tuyệt đẹp</strong> forum.</p>
+
+<p>&lt;script src=&quot;https://example.invalid/script.js&quot;&gt;
+  performXSSAttack();
+&lt;/script&gt;</p>
+
+

@@ -1,0 +1,5 @@
+Client: Tôi có một component đơn giản:
+RESULT: ConcreteComponent
+
+Client: Bây giờ tôi có một component đã được Decorator:
+RESULT: ConcreteDecoratorB(ConcreteDecoratorA(ConcreteComponent))
