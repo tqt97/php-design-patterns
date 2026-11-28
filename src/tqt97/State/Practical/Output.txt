@@ -1,0 +1,6 @@
+Đơn hàng chuyển sang trạng thái tqt97\State\Practical\PendingPaymentState.
+Chưa thể giao hàng: đơn hàng chưa được thanh toán.
+Thanh toán thành công.
+Đơn hàng chuyển sang trạng thái tqt97\State\Practical\PaidState.
+Đơn hàng đã được gửi đi.
+Đơn hàng chuyển sang trạng thái tqt97\State\Practical\ShippedState.

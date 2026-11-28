@@ -1,0 +1,7 @@
+Context: Chuyển sang tqt97\State\Conceptual\ConcreteStateA.
+ConcreteStateA xử lý request1.
+ConcreteStateA muốn thay đổi state của Context.
+Context: Chuyển sang tqt97\State\Conceptual\ConcreteStateB.
+ConcreteStateB xử lý request2.
+ConcreteStateB muốn thay đổi state của Context.
+Context: Chuyển sang tqt97\State\Conceptual\ConcreteStateA.
