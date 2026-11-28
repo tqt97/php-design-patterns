@@ -1,0 +1,5 @@
+Abstraction: Thao tác cơ bản với:
+ConcreteImplementationA: Đây là kết quả trên nền tảng A.
+
+ExtendedAbstraction: Thao tác mở rộng với:
+ConcreteImplementationB: Đây là kết quả trên nền tảng B.

@@ -1,0 +1,27 @@
+Bản HTML của trang nội dung đơn giản:
+<html><body>
+<h1>Trang chủ</h1>
+<div class='text'>Chào mừng bạn đến với website!</div>
+</body></html>
+
+Bản JSON của trang nội dung đơn giản, được render bằng cùng client code:
+{
+"title": "Trang chủ",
+"text": "Chào mừng bạn đến với website!"
+}
+
+Bản HTML của trang sản phẩm, dùng cùng client code:
+<html><body>
+<h1>Star Wars, episode1</h1>
+<div class='text'>Ngày xửa ngày xưa, ở một thiên hà xa xôi...</div>
+<img src='/images/star-wars.jpeg'>
+<a href='/cart/add/123'>Thêm vào giỏ hàng</a>
+</body></html>
+
+Bản JSON của trang nội dung đơn giản, dùng cùng client code:
+{
+"title": "Star Wars, episode1",
+"text": "Ngày xửa ngày xưa, ở một thiên hà xa xôi...",
+"img": "/images/star-wars.jpeg",
+"link": {"href": "/cart/add/123", "title": "Thêm vào giỏ hàng"}
+}
