@@ -1,0 +1,17 @@
+Chain: Monkey > Squirrel > Dog
+
+Client: Ai muốn ăn Hạt?
+  Squirrel: Tôi sẽ ăn Hạt.
+Client: Ai muốn ăn Chuối?
+  Monkey: Tôi sẽ ăn Chuối.
+Client: Ai muốn ăn Tách cà phê?
+  Tách cà phê vẫn chưa được xử lý.
+
+Subchain: Squirrel > Dog
+
+Client: Ai muốn ăn Hạt?
+  Squirrel: Tôi sẽ ăn Hạt.
+Client: Ai muốn ăn Chuối?
+  Chuối vẫn chưa được xử lý.
+Client: Ai muốn ăn Tách cà phê?
+  Tách cà phê vẫn chưa được xử lý.

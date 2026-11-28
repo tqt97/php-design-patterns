@@ -1,0 +1,26 @@
+Nhập email:
+asd
+Nhập mật khẩu:
+123
+UserExistsMiddleware: Email này chưa được đăng ký!
+
+Nhập email:
+admin@example.com
+Nhập mật khẩu:
+wrong
+UserExistsMiddleware: Mật khẩu không đúng!
+
+Nhập email:
+admin@example.com
+Nhập mật khẩu:
+letmein
+ThrottlingMiddleware: Đã vượt quá giới hạn yêu cầu!
+
+
+
+Nhập email:
+admin@example.com
+Nhập mật khẩu:
+admin_pass
+RoleCheckMiddleware: Xin chào, quản trị viên!
+Server: Xác thực thành công!
