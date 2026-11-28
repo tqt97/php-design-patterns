@@ -1,0 +1,49 @@
+Thông tin bản clone. Lưu ý Author hiện tham chiếu đến hai object.
+
+tqt97\Prototype\Practical\Page Object
+(
+    [title:tqt97\Prototype\Practical\Page:private] => Bản sao của Mẹo trong ngày
+    [body:tqt97\Prototype\Practical\Page:private] => Bình tĩnh và tiếp tục tiến lên.
+    [author:tqt97\Prototype\Practical\Page:private] => tqt97\Prototype\Practical\Author Object
+        (
+            [name:tqt97\Prototype\Practical\Author:private] => John Smith
+            [pages:tqt97\Prototype\Practical\Author:private] => Array
+                (
+                    [0] => tqt97\Prototype\Practical\Page Object
+                        (
+                            [title:tqt97\Prototype\Practical\Page:private] => Mẹo trong ngày
+                            [body:tqt97\Prototype\Practical\Page:private] => Bình tĩnh và tiếp tục tiến lên.
+                            [author:tqt97\Prototype\Practical\Page:private] => tqt97\Prototype\Practical\Author Object
+ *RECURSION*
+                            [comments:tqt97\Prototype\Practical\Page:private] => Array
+                                (
+                                    [0] => Mẹo hay, cảm ơn!
+                                )
+
+                            [date:tqt97\Prototype\Practical\Page:private] => DateTime Object
+                                (
+                                    [date] => 2018-06-04 14:50:39.306237
+                                    [timezone_type] => 3
+                                    [timezone] => UTC
+                                )
+
+                        )
+
+                    [1] => tqt97\Prototype\Practical\Page Object
+ *RECURSION*
+                )
+
+        )
+
+    [comments:tqt97\Prototype\Practical\Page:private] => Array
+        (
+        )
+
+    [date:tqt97\Prototype\Practical\Page:private] => DateTime Object
+        (
+            [date] => 2018-06-04 14:50:39.306272
+            [timezone_type] => 3
+            [timezone] => UTC
+        )
+
+)

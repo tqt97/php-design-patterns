@@ -1,0 +1,4 @@
+Các giá trị trường nguyên thủy đã được sao chép sang bản clone. Thành công!
+Component đơn giản đã được clone. Thành công!
+Component có tham chiếu ngược đã được clone. Thành công!
+Component có tham chiếu ngược đã liên kết với bản clone. Thành công!
