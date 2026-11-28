@@ -34,14 +34,14 @@ composer codestyle:check
 
 ## Lộ trình học
 
-1. Mở trang `index.md` của pattern để hiểu vấn đề, cấu trúc, luồng hoạt động và đánh đổi.
+1. Mở trang `README.md` của pattern để hiểu vấn đề, cấu trúc, luồng hoạt động và đánh đổi.
 2. Đọc `Conceptual/index.php` để nhận diện các participant và cách chúng phối hợp.
 3. Đọc `Practical/index.php` để đối chiếu cách áp dụng trong ngữ cảnh cụ thể.
 4. Chạy ví dụ, thay đổi một participant hoặc input, rồi quan sát ảnh hưởng.
 
 ```text
 src/tqt97/<Pattern>/
-├── index.md                 # Lý thuyết và hướng dẫn chọn pattern
+├── README.md                 # Lý thuyết và hướng dẫn chọn pattern
 ├── Conceptual/index.php     # Ví dụ cấu trúc tối giản
 └── Practical/index.php      # Ví dụ theo ngữ cảnh ứng dụng
 ```
@@ -52,39 +52,39 @@ src/tqt97/<Pattern>/
 
 | Pattern | Ý tưởng chính |
 | --- | --- |
-| [Abstract Factory](src/tqt97/AbstractFactory/index.md) | Tạo các họ đối tượng tương thích qua một factory abstraction. |
-| [Builder](src/tqt97/Builder/index.md) | Xây object phức tạp theo từng bước có tên và kiểm soát invariant. |
-| [Factory Method](src/tqt97/FactoryMethod/index.md) | Để lớp con quyết định product mà workflow của lớp cha sử dụng. |
-| [Prototype](src/tqt97/Prototype/index.md) | Tạo object bằng cách clone một prototype đã cấu hình. |
-| [Singleton](src/tqt97/Singleton/index.md) | Giới hạn instance trong một scope và cung cấp điểm truy cập dùng chung. |
+| [Abstract Factory](src/tqt97/AbstractFactory/README.md) | Tạo các họ đối tượng tương thích qua một factory abstraction. |
+| [Builder](src/tqt97/Builder/README.md) | Xây object phức tạp theo từng bước có tên và kiểm soát invariant. |
+| [Factory Method](src/tqt97/FactoryMethod/README.md) | Để lớp con quyết định product mà workflow của lớp cha sử dụng. |
+| [Prototype](src/tqt97/Prototype/README.md) | Tạo object bằng cách clone một prototype đã cấu hình. |
+| [Singleton](src/tqt97/Singleton/README.md) | Giới hạn instance trong một scope và cung cấp điểm truy cập dùng chung. |
 
 ### Structural — tổ chức và kết hợp đối tượng
 
 | Pattern | Ý tưởng chính |
 | --- | --- |
-| [Adapter](src/tqt97/Adapter/index.md) | Chuyển interface của thành phần có sẵn sang contract client cần. |
-| [Bridge](src/tqt97/Bridge/index.md) | Tách abstraction khỏi implementation để hai chiều mở rộng độc lập. |
-| [Composite](src/tqt97/Composite/index.md) | Xử lý node đơn và nhóm node qua cùng một abstraction dạng cây. |
-| [Decorator](src/tqt97/Decorator/index.md) | Bổ sung hành vi bằng cách bọc object theo từng instance. |
-| [Facade](src/tqt97/Facade/index.md) | Cung cấp điểm gọi đơn giản cho một hệ thống con phức tạp. |
-| [Flyweight](src/tqt97/Flyweight/index.md) | Chia sẻ intrinsic state để giảm bộ nhớ cho nhiều object tương tự. |
-| [Proxy](src/tqt97/Proxy/index.md) | Đứng trước object thật để kiểm soát truy cập, khởi tạo hoặc giao tiếp. |
+| [Adapter](src/tqt97/Adapter/README.md) | Chuyển interface của thành phần có sẵn sang contract client cần. |
+| [Bridge](src/tqt97/Bridge/README.md) | Tách abstraction khỏi implementation để hai chiều mở rộng độc lập. |
+| [Composite](src/tqt97/Composite/README.md) | Xử lý node đơn và nhóm node qua cùng một abstraction dạng cây. |
+| [Decorator](src/tqt97/Decorator/README.md) | Bổ sung hành vi bằng cách bọc object theo từng instance. |
+| [Facade](src/tqt97/Facade/README.md) | Cung cấp điểm gọi đơn giản cho một hệ thống con phức tạp. |
+| [Flyweight](src/tqt97/Flyweight/README.md) | Chia sẻ intrinsic state để giảm bộ nhớ cho nhiều object tương tự. |
+| [Proxy](src/tqt97/Proxy/README.md) | Đứng trước object thật để kiểm soát truy cập, khởi tạo hoặc giao tiếp. |
 
 ### Behavioral — phối hợp và phân chia hành vi
 
 | Pattern | Ý tưởng chính |
 | --- | --- |
-| [Chain of Responsibility](src/tqt97/ChainOfResponsibility/index.md) | Chuyển request qua handler cho đến khi được xử lý hoặc dừng. |
-| [Command](src/tqt97/Command/index.md) | Đóng gói request thành object để trì hoãn, lưu, xếp hàng hoặc hoàn tác. |
-| [Interpreter](src/tqt97/Interpreter/index.md) | Biểu diễn grammar nhỏ thành cây expression có thể đánh giá. |
-| [Iterator](src/tqt97/Iterator/index.md) | Duyệt collection mà không để lộ cấu trúc lưu trữ. |
-| [Mediator](src/tqt97/Mediator/index.md) | Điều phối giao tiếp để giảm phụ thuộc trực tiếp giữa các object. |
-| [Memento](src/tqt97/Memento/index.md) | Lưu và khôi phục snapshot mà không đưa state vào API của caretaker. |
-| [Observer](src/tqt97/Observer/index.md) | Thông báo cho subscriber khi subject phát sự kiện hoặc đổi state. |
-| [State](src/tqt97/State/index.md) | Thay đổi hành vi theo state hiện tại và các transition hợp lệ. |
-| [Strategy](src/tqt97/Strategy/index.md) | Thay thế các thuật toán cùng mục đích qua một contract. |
-| [Template Method](src/tqt97/TemplateMethod/index.md) | Giữ skeleton thuật toán và cho lớp con tùy biến một số bước. |
-| [Visitor](src/tqt97/Visitor/index.md) | Thêm operation lên cấu trúc element mà không đặt logic đó vào từng element. |
+| [Chain of Responsibility](src/tqt97/ChainOfResponsibility/README.md) | Chuyển request qua handler cho đến khi được xử lý hoặc dừng. |
+| [Command](src/tqt97/Command/README.md) | Đóng gói request thành object để trì hoãn, lưu, xếp hàng hoặc hoàn tác. |
+| [Interpreter](src/tqt97/Interpreter/README.md) | Biểu diễn grammar nhỏ thành cây expression có thể đánh giá. |
+| [Iterator](src/tqt97/Iterator/README.md) | Duyệt collection mà không để lộ cấu trúc lưu trữ. |
+| [Mediator](src/tqt97/Mediator/README.md) | Điều phối giao tiếp để giảm phụ thuộc trực tiếp giữa các object. |
+| [Memento](src/tqt97/Memento/README.md) | Lưu và khôi phục snapshot mà không đưa state vào API của caretaker. |
+| [Observer](src/tqt97/Observer/README.md) | Thông báo cho subscriber khi subject phát sự kiện hoặc đổi state. |
+| [State](src/tqt97/State/README.md) | Thay đổi hành vi theo state hiện tại và các transition hợp lệ. |
+| [Strategy](src/tqt97/Strategy/README.md) | Thay thế các thuật toán cùng mục đích qua một contract. |
+| [Template Method](src/tqt97/TemplateMethod/README.md) | Giữ skeleton thuật toán và cho lớp con tùy biến một số bước. |
+| [Visitor](src/tqt97/Visitor/README.md) | Thêm operation lên cấu trúc element mà không đặt logic đó vào từng element. |
 
 ## Yêu cầu riêng của một số ví dụ
 

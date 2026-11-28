@@ -1,6 +1,6 @@
 # Template tài liệu lý thuyết Design Pattern
 
-Mỗi `src/tqt97/<Pattern>/index.md` dùng chung cấu trúc dưới đây để người đọc có thể học từng pattern và đối chiếu giữa các pattern:
+Mỗi `src/tqt97/<Pattern>/README.md` dùng chung cấu trúc dưới đây để người đọc có thể học từng pattern và đối chiếu giữa các pattern:
 
 1. **Tóm tắt:** nhóm GoF, ý định và mô hình tư duy trong một câu.
 2. **Vấn đề:** bối cảnh cụ thể, cách làm trực tiếp trước pattern và dấu hiệu nó bắt đầu gây chi phí.
