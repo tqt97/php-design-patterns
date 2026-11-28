@@ -1,0 +1,2 @@
+biểu thức boolean A ∧ (B ∨ C) = true, với các biến A=true, B=true, C=false
+biểu thức boolean B ∨ (A ∧ (B ∨ C)) = false, với các biến A=false, B=false, C=true
