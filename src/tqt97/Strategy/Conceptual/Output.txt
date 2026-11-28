@@ -1,0 +1,7 @@
+Client: Strategy được đặt thành sắp xếp xuôi.
+Context: Đang sắp xếp dữ liệu bằng Strategy.
+a,b,c,d,e
+
+Client: Strategy được đặt thành sắp xếp ngược.
+Context: Đang sắp xếp dữ liệu bằng Strategy.
+e,d,c,b,a

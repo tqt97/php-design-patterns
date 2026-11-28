@@ -1,0 +1,45 @@
+Client: Hãy tạo một số order
+Controller: POST request đến /orders với {"email":"me@example.com","product":"ABC Thức ăn cho mèo (XL)","total":9.95}
+Controller: Đã tạo order #0.
+Controller: POST request đến /orders với {"email":"me@example.com","product":"XYZ Cát vệ sinh cho mèo (XXL)","total":19.95}
+Controller: Đã tạo order #1.
+
+Client: Liệt kê order của tôi
+Controller: GET request đến /orders
+Controller: Danh sách order:
+{
+    "id": 0,
+    "status": "new",
+    "email": "me@example.com",
+    "product": "ABC Thức ăn cho mèo (XL)",
+    "total": 9.95
+}
+{
+    "id": 1,
+    "status": "new",
+    "email": "me@example.com",
+    "product": "XYZ Cát vệ sinh cho mèo (XXL)",
+    "total": 19.95
+}
+
+Client: Tôi muốn thanh toán order thứ hai, hãy hiển thị form thanh toán
+Controller: GET request đến /order/1/payment/paypal
+Controller: đây là form thanh toán:
+<form action="https://paypal.com/payment" method="POST">
+    <input type="hidden" name="email" value="me@example.com">
+    <input type="hidden" name="total" value="19.95">
+    <input type="hidden" id="returnURL" value="https://our-website.com/order/1/payment/paypal/return">
+    <input type="submit" value="Thanh toán qua PayPal">
+</form>
+
+Client: ...nhấn nút Thanh toán...
+
+Client: Tôi được chuyển đến PayPal.
+
+Client: ...thanh toán trên PayPal...
+
+Client: Được rồi, tôi đã quay lại website.
+Controller: GET request đến /order/1/payment/paypal/return?key=c55a3964833a4b0fa4469ea94a057152&success=true&total=19.95
+PayPalPayment: callback khớp dữ liệu mô phỏng (chưa xác minh với PayPal).
+Controller: Cảm ơn bạn đã đặt hàng!
+Order: #1 đã chuyển sang trạng thái completed.
