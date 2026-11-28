@@ -1,0 +1,19 @@
+Subject: Đã gắn Observer.
+Subject: Đã gắn Observer.
+
+Subject: Tôi đang thực hiện một việc quan trọng.
+Subject: Trạng thái vừa đổi thành: 2
+Subject: Đang thông báo cho các Observer...
+ConcreteObserverA: Đã phản hồi event.
+ConcreteObserverB: Đã phản hồi event.
+
+Subject: Tôi đang thực hiện một việc quan trọng.
+Subject: Trạng thái vừa đổi thành: 4
+Subject: Đang thông báo cho các Observer...
+ConcreteObserverB: Đã phản hồi event.
+Subject: Đã gỡ Observer.
+
+Subject: Tôi đang thực hiện một việc quan trọng.
+Subject: Trạng thái vừa đổi thành: 1
+Subject: Đang thông báo cho các Observer...
+ConcreteObserverA: Đã phản hồi event.

@@ -1,0 +1,10 @@
+UserRepository: Đang tải dữ liệu user từ tệp.
+UserRepository: Đang phát 'users:init' event.
+Logger: Đã ghi 'users:init' vào log.
+UserRepository: Đang tạo user.
+UserRepository: Đang phát 'users:created' event.
+OnboardingNotification: Đã gửi thông báo qua email!
+Logger: Đã ghi 'users:created' vào log.
+UserRepository: Đang xóa user.
+UserRepository: Đang phát 'users:deleted' event.
+Logger: Đã ghi 'users:deleted' vào log.
