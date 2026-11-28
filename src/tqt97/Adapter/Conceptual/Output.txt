@@ -1,0 +1,8 @@
+Client: Có thể làm việc bình thường với các đối tượng Target:
+Target: Hành vi mặc định của Target.
+
+Client: Interface của Adaptee khá khác lạ, tôi không hiểu cách dùng:
+Adaptee: .eetpadA eht fo roivaheb laicepS
+
+Client: Nhưng tôi có thể dùng nó thông qua Adapter:
+Adapter: (ĐÃ DỊCH) Hành vi đặc biệt của Adaptee.

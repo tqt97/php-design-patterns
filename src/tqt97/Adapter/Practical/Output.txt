@@ -1,0 +1,6 @@
+Client code được thiết kế đúng và hoạt động với thông báo email:
+[Mô phỏng] Email có tiêu đề 'Website đang gặp sự cố!' sẽ được gửi đến 'developers@example.com' với nội dung '<strong style='color:red;font-size: 50px;'>Cảnh báo!</strong> Website không phản hồi. Hãy gọi quản trị viên để khôi phục!'.
+
+Cùng client code có thể làm việc với lớp khác thông qua Adapter:
+Đã đăng nhập tài khoản Slack 'example.com'.
+Đã đăng thông điệp sau vào cuộc trò chuyện 'Example.com Developers': '#Website đang gặp sự cố!# Cảnh báo! Website không phản hồi. Hãy gọi quản trị viên để khôi phục!'.
