@@ -1,0 +1,7 @@
+App: Khởi chạy với ConcreteCreator1.
+Client: Tôi không biết lớp Creator cụ thể, nhưng code vẫn hoạt động.
+Creator: Code của cùng Creator vừa hoạt động với {Kết quả của ConcreteProduct1}
+
+App: Khởi chạy với ConcreteCreator2.
+Client: Tôi không biết lớp Creator cụ thể, nhưng code vẫn hoạt động.
+Creator: Code của cùng Creator vừa hoạt động với {Kết quả của ConcreteProduct2}

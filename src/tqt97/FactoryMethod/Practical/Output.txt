@@ -1,0 +1,16 @@
+Thử ConcreteCreator1:
+Gửi HTTP API request để đăng nhập user john_smith (credential được ẩn)
+Gửi HTTP API request để tạo bài đăng lên bảng tin Facebook.
+Gửi HTTP API request để đăng xuất user john_smith
+Gửi HTTP API request để đăng nhập user john_smith (credential được ẩn)
+Gửi HTTP API request để tạo bài đăng lên bảng tin Facebook.
+Gửi HTTP API request để đăng xuất user john_smith
+
+
+Thử ConcreteCreator2:
+Gửi HTTP API request để đăng nhập user john_smith@example.com (credential được ẩn)
+Gửi HTTP API request để tạo bài đăng lên bảng tin LinkedIn.
+Gửi HTTP API request để đăng xuất user john_smith@example.com
+Gửi HTTP API request để đăng nhập user john_smith@example.com (credential được ẩn)
+Gửi HTTP API request để tạo bài đăng lên bảng tin LinkedIn.
+Gửi HTTP API request để đăng xuất user john_smith@example.com
