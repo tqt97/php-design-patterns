@@ -1,0 +1,10 @@
+Client kích hoạt thao tác A.
+Component 1 thực hiện A.
+Mediator phản hồi thao tác A và kích hoạt các thao tác sau:
+Component 2 thực hiện C.
+
+Client kích hoạt thao tác D.
+Component 2 thực hiện D.
+Mediator phản hồi thao tác D và kích hoạt các thao tác sau:
+Component 1 thực hiện B.
+Component 2 thực hiện C.

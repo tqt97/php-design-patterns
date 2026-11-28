@@ -1,0 +1,11 @@
+UserRepository: Đang tải dữ liệu user từ tệp.
+EventDispatcher: Đang phát 'users:init' event.
+Logger: Đã ghi 'users:init' vào log.
+UserRepository: Đang tạo user.
+EventDispatcher: Đang phát 'users:created' event.
+OnboardingNotification: Đã gửi thông báo qua email!
+Logger: Đã ghi 'users:created' vào log.
+User: Giờ tôi có thể tự xóa mà không cần lo về repository.
+EventDispatcher: Đang phát 'users:deleted' event.
+UserRepository: Đang xóa user.
+Logger: Đã ghi 'users:deleted' vào log.
