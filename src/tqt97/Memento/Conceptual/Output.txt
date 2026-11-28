@@ -1,0 +1,28 @@
+Originator: Trạng thái ban đầu: Super-duper-super-puper-super. 
+
+Caretaker: Đang lưu trạng thái Originator...
+Originator: Tôi đang thực hiện một việc quan trọng.
+Originator: trạng thái đã đổi thành: srGIngezAEboNPDjBkuvymJKUtMSFX
+
+Caretaker: Đang lưu trạng thái Originator...
+Originator: Tôi đang thực hiện một việc quan trọng.
+Originator: trạng thái đã đổi thành: UwCZQaHJOiERLlchyVuMbXNtpqTgWF
+
+Caretaker: Đang lưu trạng thái Originator...
+Originator: Tôi đang thực hiện một việc quan trọng.
+Originator: trạng thái đã đổi thành: incqsdoJXkbDUuVOvRFYyKBgfzwZCQ
+
+Caretaker: Danh sách Memento:
+2018-06-04 14:50:39 / (Super-dup...)
+2018-06-04 14:50:39 / (srGIngezA...)
+2018-06-04 14:50:39 / (UwCZQaHJO...)
+
+Client: Bây giờ hãy rollback!
+
+Caretaker: Đang khôi phục trạng thái về: 2018-06-04 14:50:39 / (UwCZQaHJO...)
+Originator: Trạng thái đã đổi thành: UwCZQaHJOiERLlchyVuMbXNtpqTgWF
+
+Client: Thêm một lần nữa!
+
+Caretaker: Đang khôi phục trạng thái về: 2018-06-04 14:50:39 / (srGIngezA...)
+Originator: Trạng thái đã đổi thành: srGIngezAEboNPDjBkuvymJKUtMSFX

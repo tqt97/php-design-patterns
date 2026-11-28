@@ -1,0 +1,5 @@
+Nội dung ban đầu: Bản nháp
+DocumentHistory: Đã lưu phiên bản: "Bản nháp".
+Nội dung sau chỉnh sửa: Bản nháp đã được chỉnh sửa
+DocumentHistory: Đã khôi phục phiên bản: "Bản nháp".
+Nội dung sau khi hoàn tác: Bản nháp
