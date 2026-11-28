@@ -1,0 +1,7 @@
+Client: Thử client code với loại factory thứ nhất:
+Kết quả của Product B1.
+Kết quả Product B1 phối hợp với (Kết quả của Product A1.)
+
+Client: Thử cùng client code với loại factory thứ hai:
+Kết quả của Product B2.
+Kết quả Product B2 phối hợp với (Kết quả của Product A2.)

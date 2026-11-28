@@ -1,0 +1,5 @@
+Thử render thực tế bằng factory PHPTemplate:
+<div class="page">
+    <h1>Trang mẫu</h1>
+    <article class="content">Đây là nội dung trang.</article>
+</div>
