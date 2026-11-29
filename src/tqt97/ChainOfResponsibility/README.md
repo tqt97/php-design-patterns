@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Behavioral · **GoF Intent:** Giảm phụ thuộc giữa bên gửi request và bên nhận bằng cách cho nhiều object cơ hội xử lý; nối các receiver thành chuỗi và chuyển request cho đến khi một object xử lý nó.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Gửi yêu cầu vào đầu một chuỗi; mỗi nơi nhận thử xử lý, và chỉ chuyển tiếp nếu nó không thể xử lý. Chuỗi có thể kết thúc khi đã có nơi nhận phù hợp.
 
-**Mô hình tư duy:** Handler khai báo xử lý/liên kết; ConcreteHandler xử lý hoặc chuyển tiếp; client dựng chuỗi và định nghĩa fallback.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** Mỗi `Handler` biết xử lý yêu cầu hoặc chuyển tiếp. Client lắp thứ tự các handler và quyết định việc gì xảy ra nếu không ai nhận xử lý.
 
 ### Trước khi dùng pattern
 
@@ -30,7 +32,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client gửi yêu cầu đầu chuỗi → từng handler chọn xử lý/dừng/chuyển tiếp → kết quả hoặc fallback.
+1. Client gửi request cho handler đầu tiên mà không cần biết ai sẽ xử lý.
+2. Handler hiện tại xử lý request hoặc chuyển nó tới handler kế tiếp.
+3. Nếu hết chuỗi mà chưa ai nhận, fallback đã định sẽ xử lý trường hợp đó.
 
 ## 🧪 Ví dụ trong repository
 

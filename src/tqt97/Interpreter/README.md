@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Behavioral · **GoF Intent:** Với một ngôn ngữ, định nghĩa cách biểu diễn ngữ pháp cùng một interpreter dùng biểu diễn đó để diễn giải các câu trong ngôn ngữ.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Biến một quy tắc nhỏ, chẳng hạn `total > 100 AND paid`, thành cây các phép so sánh và logic; mỗi node biết cách tính phần việc của mình.
 
-**Mô hình tư duy:** Expression định nghĩa evaluate; terminal xử lý ký hiệu cơ sở; nonterminal kết hợp node con; Context cung cấp biến.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** Cây biểu thức (`Expression`) biểu diễn quy tắc; node lá đọc giá trị từ `Context`, còn node ghép kết hợp kết quả các node con. Parser, nếu cần, là phần riêng chuyển văn bản thành cây.
 
 ### Trước khi dùng pattern
 
@@ -30,7 +32,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client/parser tạo AST → node gốc interpret(context) → node con đánh giá đệ quy → trả kết quả.
+1. Parser (nếu có) đổi biểu thức đầu vào thành cây node theo grammar được cho phép.
+2. Client yêu cầu node gốc đánh giá với dữ liệu trong `Context`.
+3. Node ghép gọi các node con; kết quả của chúng được kết hợp thành kết quả cuối.
 
 ## 🧪 Ví dụ trong repository
 

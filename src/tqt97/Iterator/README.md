@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Behavioral · **GoF Intent:** Cung cấp cách truy cập tuần tự các phần tử của aggregate object mà không để lộ cách biểu diễn bên trong nó.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Cho phép người dùng đi lần lượt qua các phần tử mà không cần biết chúng đang nằm trong mảng, cây hay được tải từng trang từ database.
 
-**Mô hình tư duy:** Iterator giữ vị trí duyệt; Aggregate tạo iterator; client duyệt qua protocol thay vì truy cập representation.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** `Iterator` giữ vị trí hiện tại và cung cấp cách lấy phần tử kế tiếp; collection tạo iterator phù hợp với cách lưu trữ của nó. Client chỉ dùng giao thức duyệt.
 
 ### Trước khi dùng pattern
 
@@ -28,7 +30,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client tạo iterator → kiểm tra current/valid và tiến next → kết thúc khi collection cạn.
+1. Collection tạo iterator biết cách duyệt chính collection đó.
+2. Client lấy phần tử hiện tại rồi yêu cầu iterator chuyển tới phần tử kế tiếp.
+3. Khi không còn phần tử, iterator báo kết thúc; client không cần truy cập cấu trúc lưu trữ bên trong.
 
 ## 🧪 Ví dụ trong repository
 

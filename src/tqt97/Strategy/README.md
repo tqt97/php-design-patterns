@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Behavioral · **GoF Intent:** Định nghĩa một họ thuật toán, đóng gói riêng và làm chúng thay thế được cho nhau; cho phép thuật toán biến đổi độc lập với client sử dụng nó.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Khi có nhiều cách hợp lệ để làm cùng một việc, mỗi cách được đặt sau cùng một hợp đồng để có thể chọn cách phù hợp mà không viết lại phần sử dụng.
 
-**Mô hình tư duy:** Strategy là contract thuật toán; ConcreteStrategy triển khai biến thể; Context giữ dữ liệu chung và ủy quyền.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** Client hoặc cấu hình chọn một `Strategy`; `Context` chuyển dữ liệu cần xử lý cho strategy đó và nhận kết quả qua contract chung.
 
 ### Trước khi dùng pattern
 
@@ -30,7 +32,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client/config chọn strategy → Context gọi qua interface → strategy trả kết quả.
+1. Client hoặc cấu hình chọn thuật toán phù hợp và cung cấp Strategy cho Context.
+2. Context gọi thuật toán qua contract chung, kèm dữ liệu cần thiết.
+3. Strategy trả kết quả; Context không cần chứa mã riêng cho từng thuật toán.
 
 ## 🧪 Ví dụ trong repository
 

@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Behavioral · **GoF Intent:** Định nghĩa bộ khung thuật toán trong một operation, trì hoãn một số bước cho lớp con định nghĩa lại mà không đổi cấu trúc thuật toán.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Giữ thứ tự quy trình ở một chỗ; các lớp con chỉ thay những bước được cho phép, không tự viết lại cả quy trình.
 
-**Mô hình tư duy:** AbstractClass giữ skeleton và gọi primitive/hook; ConcreteClass override các bước thay đổi, giữ thứ tự tổng thể.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** Base class gọi các bước theo trình tự cố định. Subclass hiện thực bước bắt buộc (primitive operation) hoặc tùy chỉnh hook; client gọi template method thay vì tự phối hợp từng bước.
 
 ### Trước khi dùng pattern
 
@@ -29,7 +31,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client gọi template method → base class điều khiển trình tự → subclass thực hiện bước biến thể.
+1. Client gọi template method; base class bắt đầu workflow theo thứ tự đã định.
+2. Mỗi khi tới điểm mở rộng, lời gọi được chuyển tới bước subclass cung cấp hoặc hook tùy chỉnh.
+3. Base class tiếp tục và kết thúc workflow; subclass không thay đổi thứ tự tổng thể.
 
 ## 🧪 Ví dụ trong repository
 

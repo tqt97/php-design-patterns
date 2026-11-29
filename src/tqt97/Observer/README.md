@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Behavioral · **GoF Intent:** Định nghĩa quan hệ phụ thuộc một-nhiều để khi một object đổi state, mọi object phụ thuộc được tự động thông báo và cập nhật.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Ai quan tâm tới một thay đổi thì đăng ký trước; khi thay đổi xảy ra, bên phát thông báo cho những người đã đăng ký mà không cần gọi tên từng lớp cụ thể.
 
-**Mô hình tư duy:** Publisher quản lý subscriptions; Observer định nghĩa notification; concrete observers phản ứng độc lập.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** Publisher quản lý danh sách đăng ký và phát thông báo; mỗi `Observer` tự quyết định cách phản ứng. Publisher không cần biết chi tiết xử lý của từng observer.
 
 ### Trước khi dùng pattern
 
@@ -29,7 +31,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Observer đăng ký → publisher phát event → notify subscribers → mỗi observer xử lý hoặc enqueue.
+1. Observer đăng ký quan tâm tới publisher và hủy đăng ký khi không còn cần nhận tin.
+2. Khi có thay đổi, publisher phát notification tới các observer đang đăng ký.
+3. Mỗi observer tự xử lý thông báo; việc xử lý có thể đồng bộ hoặc được đưa vào queue tùy thiết kế.
 
 ## 🧪 Ví dụ trong repository
 

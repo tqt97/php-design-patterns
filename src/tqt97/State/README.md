@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Behavioral · **GoF Intent:** Cho phép object thay đổi hành vi khi state nội bộ thay đổi, khiến object có vẻ như đã đổi class.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Cùng một yêu cầu có thể hợp lệ ở trạng thái này nhưng bị từ chối ở trạng thái khác; mỗi trạng thái giữ quy tắc và bước chuyển phù hợp.
 
-**Mô hình tư duy:** Context giữ state; ConcreteState định nghĩa hành vi; transition thuộc state hoặc context theo thiết kế.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** `Context` chuyển thao tác tới state hiện tại. State xác định thao tác được phép và có thể yêu cầu chuyển sang state kế tiếp; vì vậy hành vi thay đổi cùng vòng đời object.
 
 ### Trước khi dùng pattern
 
@@ -29,7 +31,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Event đến Context → State hiện tại xử lý → có thể chuyển state → hành vi sau thay đổi.
+1. Client gửi thao tác tới Context; Context chuyển thao tác cho state hiện tại.
+2. State áp dụng quy tắc của trạng thái đó: xử lý, từ chối hoặc yêu cầu chuyển trạng thái.
+3. Các thao tác sau được xử lý theo state mới nên hành vi của cùng Context thay đổi.
 
 ## 🧪 Ví dụ trong repository
 

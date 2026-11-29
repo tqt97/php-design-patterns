@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Behavioral · **GoF Intent:** Biểu diễn operation thực hiện trên các element của object structure, để định nghĩa operation mới mà không đổi class của các element đó.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Khi cấu trúc element đã có điểm nhận visitor và ít thay đổi, nhưng cần thêm nhiều phép xử lý trên các element đó, hãy đặt mỗi phép xử lý vào visitor riêng thay vì thêm logic vào từng element.
 
-**Mô hình tư duy:** Element có accept; ConcreteElement dispatch visitor theo kiểu cụ thể; Visitor định nghĩa operation cho từng loại element.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** Mỗi element chuyển quyền xử lý cho visitor bằng `accept`; element chọn đúng `visit...` theo kiểu của mình. Visitor gom một thao tác, ví dụ tính tổng hoặc xuất dữ liệu, qua nhiều loại element.
 
 ### Trước khi dùng pattern
 
@@ -30,7 +32,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client gọi accept → element gọi visitConcrete(this) → visitor xử lý kiểu cụ thể và có thể đi tiếp children.
+1. Client gọi `accept(visitor)` trên element cần xử lý.
+2. Element gọi đúng phương thức `visit...` ứng với kiểu cụ thể của nó (double dispatch).
+3. Visitor thực hiện operation cho element đó và có thể tiếp tục duyệt các element con.
 
 ## 🧪 Ví dụ trong repository
 

@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Behavioral · **GoF Intent:** Định nghĩa object đóng gói cách một tập object tương tác; giảm liên kết bằng cách ngăn chúng tham chiếu tường minh lẫn nhau và cho phép thay đổi cách tương tác độc lập.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Thay vì để nhiều thành phần gọi và cập nhật lẫn nhau, cho chúng báo sự kiện tới một điều phối viên biết quy tắc phối hợp.
 
-**Mô hình tư duy:** Mediator điều phối colleagues; ConcreteMediator biết quy tắc tương tác; colleagues gửi sự kiện thay vì phụ thuộc chéo.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** Các `Colleague` gửi thông tin tới `Mediator`; mediator quyết định thành phần nào cần phản ứng. Các colleague không cần nắm tham chiếu trực tiếp tới nhau.
 
 ### Trước khi dùng pattern
 
@@ -28,7 +30,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Colleague báo mediator → mediator quyết định thành phần phản ứng → colleague cập nhật theo điều phối.
+1. Một colleague báo cho mediator rằng có sự kiện (ví dụ người dùng đổi lựa chọn).
+2. Mediator áp dụng quy tắc phối hợp và thông báo cho colleague cần phản ứng.
+3. Các colleague cập nhật phần việc của mình mà không gọi trực tiếp lẫn nhau.
 
 ## 🧪 Ví dụ trong repository
 

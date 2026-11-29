@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Behavioral · **GoF Intent:** Đóng gói request thành object để tham số hóa client bằng request khác nhau, xếp hàng/ghi log request và hỗ trợ thao tác có thể hoàn tác.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Biến một hành động thành object có thể cất giữ và chuyển đi; nơi tạo yêu cầu không cần trực tiếp thực hiện nghiệp vụ ngay lúc đó.
 
-**Mô hình tư duy:** Command giữ receiver/tham số; Receiver thực thi nghiệp vụ; Invoker quyết định lúc gọi; client tạo command.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** `Command` giữ dữ liệu và biết gọi `Receiver`; `Invoker` quyết định khi nào chạy command. Việc tạo yêu cầu và việc thực hiện yêu cầu được tách rời.
 
 ### Trước khi dùng pattern
 
@@ -31,7 +33,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client tạo command → invoker lưu/xếp hàng/thực thi → command gọi receiver → kết quả được ghi nhận.
+1. Client tạo command gồm thao tác cần làm và dữ liệu của thao tác đó.
+2. Invoker quyết định chạy ngay, lưu lại hay đưa command vào hàng đợi.
+3. Khi được chạy, command gọi nghiệp vụ ở receiver và trả/ghi nhận kết quả.
 
 ## 🧪 Ví dụ trong repository
 

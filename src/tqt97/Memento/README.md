@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Behavioral · **GoF Intent:** Không vi phạm encapsulation, chụp và đưa state nội bộ của object ra ngoài để sau này object có thể được khôi phục về state đó.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Lưu một “ảnh chụp” trạng thái do chính object tạo ra; sau này đưa ảnh đó lại để object tự khôi phục, thay vì bên ngoài sửa từng field.
 
-**Mô hình tư duy:** Originator sở hữu state và snapshot; Caretaker lưu Memento nhưng không đọc nội dung; restore do originator thực hiện.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** `Originator` tạo và đọc lại `Memento`; `Caretaker` chỉ giữ snapshot và quản lý lịch sử, không cần biết bên trong snapshot có gì.
 
 ### Trước khi dùng pattern
 
@@ -28,7 +30,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Originator tạo snapshot → caretaker lưu → khi cần, trả snapshot để originator khôi phục.
+1. Originator tạo một memento chứa snapshot state mà nó có thể khôi phục.
+2. Caretaker cất snapshot (thường trong lịch sử), không sửa hay phụ thuộc vào nội dung bên trong.
+3. Khi cần undo/restore, caretaker đưa snapshot lại cho originator tự khôi phục state.
 
 ## 🧪 Ví dụ trong repository
 
