@@ -71,7 +71,6 @@ Dùng Builder khi số tổ hợp tùy chọn làm constructor khó đọc hoặ
 
 Validate tại build(), quy định reset/clone và dùng tên tham số có nghĩa.
 
-
 ## ✅ Tự kiểm tra
 
 1. Phần dựng object phức tạp đã được tách khỏi representation chưa?
