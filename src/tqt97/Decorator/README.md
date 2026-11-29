@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Structural · **GoF Intent:** Gắn thêm trách nhiệm cho object một cách linh hoạt; cung cấp lựa chọn mở rộng chức năng thay cho kế thừa lớp con.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Bọc một object bằng các lớp có cùng interface để thêm từng chức năng khi cần; client vẫn gọi object như trước.
 
-**Mô hình tư duy:** Decorator giữ Component cùng interface; ConcreteDecorator thêm trách nhiệm quanh ConcreteComponent hoặc decorator khác.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** Mỗi `Decorator` vừa là `Component` đối với client, vừa giữ một `Component` bên trong. Nó có thể xử lý trước/sau khi chuyển lời gọi vào trong; nhiều lớp bọc có thể xếp chồng.
 
 ### Trước khi dùng pattern
 
@@ -29,7 +31,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client gọi wrapper ngoài → các wrapper ủy quyền vào trong và bổ sung xử lý trên đường đi.
+1. Client gọi object bọc ngoài cùng qua interface quen thuộc.
+2. Mỗi decorator có thể xử lý trước lời gọi, chuyển tiếp vào trong, rồi xử lý kết quả.
+3. Các decorator lần lượt trả kết quả ra ngoài; thứ tự bọc quyết định thứ tự xử lý.
 
 ## 🧪 Ví dụ trong repository
 

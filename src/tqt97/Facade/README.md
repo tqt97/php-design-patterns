@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Structural · **GoF Intent:** Cung cấp interface thống nhất cho một tập interface trong subsystem; interface cấp cao này giúp subsystem dễ sử dụng hơn.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Thay vì để client tự gọi nhiều subsystem theo đúng thứ tự, cung cấp một điểm vào cấp cao như `exportReport()` để gom các lời gọi đó. Facade đơn giản hóa cách truy cập; nó không mặc nhiên sở hữu toàn bộ nghiệp vụ.
 
-**Mô hình tư duy:** Facade cung cấp operation cấp cao; subsystem services giữ logic riêng; client chỉ cần biết facade cho use case phổ biến.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** Client gọi một API đơn giản ở `Facade`; Facade gọi các thành phần chuyên biệt bên dưới theo trình tự phù hợp. Subsystem vẫn có thể được dùng riêng khi cần.
 
 ### Trước khi dùng pattern
 
@@ -28,7 +30,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client gọi facade → facade điều phối subsystem theo thứ tự → tổng hợp kết quả hoặc lỗi.
+1. Client gọi một thao tác cấp cao trên Facade.
+2. Facade gọi các thành phần subsystem theo đúng thứ tự của use case.
+3. Facade trả kết quả hoặc lỗi phù hợp về cho client.
 
 ## 🧪 Ví dụ trong repository
 

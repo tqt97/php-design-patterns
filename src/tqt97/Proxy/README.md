@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Structural · **GoF Intent:** Cung cấp object đại diện hoặc giữ chỗ cho một object khác để kiểm soát quyền truy cập vào object đó.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Client gọi một object đại diện có cùng cách dùng; object này kiểm tra hoặc chuẩn bị trước khi chuyển lời gọi tới object thật.
 
-**Mô hình tư duy:** Proxy và RealSubject cùng Subject contract; Proxy kiểm soát truy cập/lazy loading/remote call trước khi chuyển tiếp.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** Client và `Proxy` cùng dùng `Subject`; proxy thực hiện chính sách cần thiết (như kiểm tra quyền hoặc tải trễ), rồi mới ủy quyền cho `RealSubject`.
 
 ### Trước khi dùng pattern
 
@@ -29,7 +31,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client gọi proxy → proxy áp chính sách hoặc khởi tạo real subject → trả kết quả theo Subject.
+1. Client gọi phương thức trên Proxy qua `Subject` như khi gọi object thật.
+2. Proxy áp dụng điều kiện cần thiết, ví dụ kiểm tra quyền hoặc tải object thật khi cần.
+3. Proxy chuyển tiếp lời gọi và trả kết quả theo cùng contract; lỗi/chi phí truy cập vẫn cần được cân nhắc.
 
 ## 🧪 Ví dụ trong repository
 

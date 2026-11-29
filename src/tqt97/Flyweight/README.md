@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Structural · **GoF Intent:** Dùng chia sẻ để hỗ trợ hiệu quả số lượng lớn object nhỏ, riêng lẻ (fine-grained).
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Khi có rất nhiều object giống nhau ở phần lớn dữ liệu, chỉ lưu phần chung một lần; mỗi lần dùng thì truyền vào phần riêng của object đó.
 
-**Mô hình tư duy:** Flyweight chứa intrinsic state dùng chung; factory cache theo key; extrinsic state được truyền riêng từ context.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** `Flyweight` giữ state chung, ổn định; thông tin riêng của từng lần dùng được truyền từ bên ngoài. Factory tra theo key để trả lại flyweight đã có thay vì tạo trùng.
 
 ### Trước khi dùng pattern
 
@@ -29,7 +31,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client yêu cầu flyweight theo key → factory tái sử dụng instance → context truyền state ngoài khi gọi.
+1. Client yêu cầu object dùng chung bằng một key mô tả phần state chung.
+2. Factory trả instance đã có, hoặc tạo và lưu instance nếu đây là lần đầu.
+3. Khi sử dụng, client truyền thêm dữ liệu riêng của object đó thay vì lưu dữ liệu ấy trong flyweight.
 
 ## 🧪 Ví dụ trong repository
 

@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Structural · **GoF Intent:** Tách abstraction khỏi implementation để hai phần có thể biến đổi độc lập.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Khi cả “loại việc cần làm” lẫn “cách thực hiện việc đó” đều có nhiều biến thể, hãy tách chúng thành hai phần có thể kết hợp thay vì viết một class cho mỗi cặp.
 
-**Mô hình tư duy:** Abstraction giữ Implementor; RefinedAbstraction mở rộng khái niệm; ConcreteImplementor hiện thực cơ chế độc lập.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** `Abstraction` giữ tham chiếu tới `Implementor`; nhánh abstraction mở rộng chức năng, còn nhánh implementor cung cấp cách thực hiện. Hai nhánh ghép với nhau qua composition.
 
 ### Trước khi dùng pattern
 
@@ -30,7 +32,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client gọi abstraction → abstraction ủy quyền implementor → hai chiều biến thể phối hợp qua composition.
+1. Client gọi thao tác có ý nghĩa ở phía `Abstraction`.
+2. Abstraction chuyển phần việc kỹ thuật cho `Implementor` đang được gắn vào.
+3. Có thể thay abstraction hoặc implementor riêng mà không phải tạo class cho mọi tổ hợp.
 
 ## 🧪 Ví dụ trong repository
 

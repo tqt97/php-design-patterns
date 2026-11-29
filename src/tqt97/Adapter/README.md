@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Structural · **GoF Intent:** Chuyển interface của một class thành interface khác mà client mong đợi, để các class vốn không tương thích có thể làm việc cùng nhau.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Giữ nguyên cách phần mềm của bạn gọi dịch vụ, còn Adapter đứng giữa để “phiên dịch” cách gọi và dữ liệu sang định dạng mà thư viện bên ngoài hiểu.
 
-**Bài toán:** Client đã phụ thuộc vào một hợp đồng ổn định nhưng thư viện ngoài dùng tên hàm, kiểu dữ liệu hoặc semantics khác; sửa mọi nơi gọi sẽ lan thay đổi.
+## 🧠 Bài toán cần giải quyết
+
+**Bài toán:** Client đã phụ thuộc vào một hợp đồng ổn định nhưng thư viện ngoài dùng tên hàm, kiểu dữ liệu hoặc ý nghĩa dữ liệu khác; sửa mọi nơi gọi sẽ lan thay đổi.
 
 ### Trước khi dùng pattern
 
@@ -30,7 +32,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client gọi Target → Adapter ánh xạ dữ liệu/lời gọi → Adaptee thực thi → Adapter trả kết quả theo Target.
+1. Client gọi thao tác theo `Target` mà nó đã biết.
+2. Adapter đổi lời gọi và dữ liệu sang dạng `Adaptee` yêu cầu.
+3. Sau khi thư viện chạy xong, Adapter đổi kết quả về dạng `Target` để client tiếp tục dùng.
 
 ## 🧪 Ví dụ trong repository
 

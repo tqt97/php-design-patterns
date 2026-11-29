@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Structural · **GoF Intent:** Ghép object thành cây biểu diễn quan hệ toàn thể–bộ phận, để client xử lý object đơn và nhóm object thống nhất.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Nếu một mục có thể là “một món” hoặc “một nhóm chứa các món khác”, hãy cho cả hai cùng đáp ứng một thao tác như `render()` hoặc `total()`.
 
-**Mô hình tư duy:** Component khai báo thao tác; Leaf xử lý node cuối; Composite chứa Component con và tổng hợp thao tác đệ quy.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** `Leaf` thực hiện thao tác trực tiếp; `Composite` chứa các `Component` con và áp dụng thao tác xuống chúng. Client gọi cùng một interface ở mọi cấp của cây.
 
 ### Trước khi dùng pattern
 
@@ -30,7 +32,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client gọi cùng một contract → Leaf xử lý trực tiếp hoặc Composite chuyển tiếp xuống children.
+1. Client gọi cùng một thao tác trên một `Component`.
+2. Nếu đó là `Leaf`, nó tự xử lý; nếu là `Composite`, nó áp dụng thao tác lên các component con.
+3. Kết quả nhóm được tổng hợp khi lời gọi quay trở lại từ các nhánh con.
 
 ## 🧪 Ví dụ trong repository
 
