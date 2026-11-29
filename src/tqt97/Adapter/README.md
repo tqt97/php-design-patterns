@@ -1,8 +1,8 @@
-# Adapter
+# 🧩 Adapter
 
-> **Nhóm GoF:** Structural · **Ý định:** Dịch interface của một thành phần sang hợp đồng client cần.
+> **Nhóm GoF:** Structural · **GoF Intent:** Chuyển interface của một class thành interface khác mà client mong đợi, để các class vốn không tương thích có thể làm việc cùng nhau.
 
-## Bài toán và mô hình tư duy
+## 🧠 Bài toán và mô hình tư duy
 
 **Bài toán:** Client đã phụ thuộc vào một hợp đồng ổn định nhưng thư viện ngoài dùng tên hàm, kiểu dữ liệu hoặc semantics khác; sửa mọi nơi gọi sẽ lan thay đổi.
 
@@ -10,11 +10,14 @@
 
 Cách trực tiếp thường là thêm nhánh `if` ở mọi nơi gọi vendor API để đổi tên tham số, đơn vị và lỗi. Adapter gom phép đổi một lần tại biên, giữ client nói bằng Target contract.
 
-## Cấu trúc và vai trò
+## 🧩 Cấu trúc và vai trò
 
-- Target là hợp đồng mong muốn
-- Adapter hiện thực Target và giữ Adaptee
-- Adaptee là API không tương thích.
+| Thành phần | Trách nhiệm |
+| --- | --- |
+| `Target` | Interface mà client đã biết và mong muốn sử dụng. |
+| `Adaptee` | Class có sẵn nhưng API không tương thích với `Target`. |
+| `Adapter` | Hiện thực `Target`, bọc `Adaptee`, ánh xạ lời gọi, dữ liệu và lỗi. |
+| `Client` | Chỉ phụ thuộc `Target`, không cần biết vendor type. |
 
 ```mermaid
 flowchart LR
@@ -25,11 +28,11 @@ flowchart LR
 
 Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và quan hệ thực tế.
 
-## Luồng hoạt động
+## 🔁 Luồng hoạt động
 
 Client gọi Target → Adapter ánh xạ dữ liệu/lời gọi → Adaptee thực thi → Adapter trả kết quả theo Target.
 
-## Ví dụ trong repository
+## 🧪 Ví dụ trong repository
 
 ### Mô hình hóa bằng tình huống
 
@@ -38,13 +41,12 @@ Một thư viện cũ trả nhiệt độ Fahrenheit dưới dạng chuỗi, tro
 - [Conceptual](Conceptual/index.php) minh họa cấu trúc cốt lõi.
 - [Practical](Practical/index.php) đặt pattern vào ngữ cảnh ứng dụng. Đây là ví dụ học tập; không đồng nghĩa với giải pháp production hoàn chỉnh.
 
-## Khi nên dùng
+## 🧭 Dấu hiệu áp dụng và nguy cơ over-engineering
 
-Tích hợp SDK/legacy API, payment gateway hoặc thư viện ngoài không thể sửa.
-
-## Khi không nên dùng và đánh đổi
-
-Client vốn đã dùng được API gốc; mapping phức tạp đến mức đang che khác biệt nghiệp vụ.
+| Nên cân nhắc khi | Chưa cần dùng khi |
+| --- | --- |
+| SDK, payment gateway hoặc thư viện cũ có interface khác contract nội bộ về tên/kiểu tham số, đơn vị, kết quả hay lỗi. | Client đã dùng trực tiếp API ổn định, hoặc chỉ cần đổi tên một method nội bộ. |
+| Nhiều client đang lặp cùng một đoạn chuyển đổi ở biên tích hợp. | Mapping phức tạp đến mức làm mất semantics nghiệp vụ; cần thiết kế lại contract thay vì giấu khác biệt sau Adapter. |
 
 
 
@@ -56,23 +58,27 @@ Conceptual: `Target` là hợp đồng client, `Adaptee` là API có sẵn, `Ada
 
 Adapter phù hợp khi khác biệt nằm ở biên tích hợp và có thể ánh xạ ổn định. Nếu client cần biết quá nhiều chi tiết vendor hoặc chuyển đổi làm mất semantics, tạo application port riêng và chuẩn hóa lỗi/dữ liệu rõ ràng. Đừng dùng Adapter chỉ để đổi tên một phương thức nội bộ nếu không có ranh giới tương thích thực sự.
 
-## So sánh với pattern gần
+## 🔍 So sánh với pattern gần
 
-Decorator giữ interface để thêm trách nhiệm; Adapter đổi interface; Facade đơn giản hóa subsystem.
+| Pattern | Chọn khi |
+| --- | --- |
+| Adapter | Cần đổi interface hiện có sang interface client mong muốn. |
+| Decorator | Interface đã đúng; cần thêm trách nhiệm cho object mà không đổi contract. |
+| Facade | Cần một API cấp cao hơn để đơn giản hóa việc gọi nhiều phần của subsystem. |
+| Proxy | Giữ cùng interface để kiểm soát truy cập, khởi tạo hoặc giao tiếp với object thật. |
 
-## Mẹo áp dụng trong PHP
+## 💡 Mẹo áp dụng trong PHP
 
-Giữ vendor types ở biên, ánh xạ lỗi và đơn vị; contract-test adapter.
+Trong PHP thường dùng object adapter qua composition; class adapter kiểu đa kế thừa không phù hợp mô hình kế thừa đơn. Giữ vendor type ở biên, ánh xạ lỗi/đơn vị và contract-test adapter.
 
 
-## Tự kiểm tra
+## ✅ Tự kiểm tra
 
-1. Phần nào của yêu cầu có khả năng thay đổi?
-2. Client còn phụ thuộc vào chi tiết cụ thể nào?
-3. Ai sở hữu lựa chọn, trạng thái và vòng đời? Điều gì xảy ra khi lỗi hoặc không có implementation phù hợp?
-4. Một giải pháp đơn giản hơn có đáp ứng được nhu cầu hiện tại không?
+1. `Target` mà client cần và interface thật của `Adaptee` khác nhau ở điểm nào?
+2. Adapter đã ánh xạ cả ngữ nghĩa, đơn vị và lỗi chưa, hay mới chỉ đổi tên method?
+3. Client có còn phải biết vendor type hoặc nhánh đặc biệt của vendor không?
 
-## Tài liệu tham khảo
+## 📚 Tài liệu tham khảo
 
-- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*.
+- Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, GoF catalog p. 139 (Adapter Intent).
 - [Refactoring.Guru — Adapter](https://refactoring.guru/design-patterns/adapter).

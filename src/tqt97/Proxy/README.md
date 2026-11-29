@@ -1,8 +1,8 @@
-# Proxy
+# 🧩 Proxy
 
-> **Nhóm GoF:** Structural · **Ý định:** Đại diện cùng interface để kiểm soát truy cập, khởi tạo hoặc giao tiếp.
+> **Nhóm GoF:** Structural · **GoF Intent:** Cung cấp object đại diện hoặc giữ chỗ cho một object khác để kiểm soát quyền truy cập vào object đó.
 
-## Bài toán và mô hình tư duy
+## 🧠 Bài toán và mô hình tư duy
 
 **Mô hình tư duy:** Proxy và RealSubject cùng Subject contract; Proxy kiểm soát truy cập/lazy loading/remote call trước khi chuyển tiếp.
 
@@ -10,10 +10,14 @@
 
 Cách trực tiếp là trộn cache, lazy loading hoặc kiểm tra truy cập vào RealSubject và mọi client. Proxy giữ cùng contract, đặt kiểm soát trước lời gọi tới subject thật.
 
-## Cấu trúc và vai trò
+## 🧩 Cấu trúc và vai trò
 
-- Proxy và RealSubject cùng Subject contract
-- Proxy kiểm soát truy cập/lazy loading/remote call trước khi chuyển tiếp.
+| Thành phần | Trách nhiệm |
+| --- | --- |
+| `Subject` | Contract client sử dụng. |
+| `RealSubject` | Object cung cấp chức năng thật. |
+| `Proxy` | Cùng hiện thực `Subject`, kiểm soát truy cập/lifecycle rồi chuyển tiếp tới `RealSubject`. |
+| Client | Gọi qua contract chung mà không cần biết proxy đang đại diện cho object nào. |
 
 ```mermaid
 flowchart LR
@@ -23,11 +27,11 @@ flowchart LR
 
 Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và quan hệ thực tế.
 
-## Luồng hoạt động
+## 🔁 Luồng hoạt động
 
 Client gọi proxy → proxy áp chính sách hoặc khởi tạo real subject → trả kết quả theo Subject.
 
-## Ví dụ trong repository
+## 🧪 Ví dụ trong repository
 
 ### Mô hình hóa bằng tình huống
 
@@ -36,13 +40,12 @@ Client gọi proxy → proxy áp chính sách hoặc khởi tạo real subject �
 - [Conceptual](Conceptual/index.php) minh họa cấu trúc cốt lõi.
 - [Practical](Practical/index.php) đặt pattern vào ngữ cảnh ứng dụng. Đây là ví dụ học tập; không đồng nghĩa với giải pháp production hoàn chỉnh.
 
-## Khi nên dùng
+## 🧭 Dấu hiệu áp dụng và nguy cơ over-engineering
 
-Lazy loading, authorization, cache hay remote service proxy.
-
-## Khi không nên dùng và đánh đổi
-
-Proxy che chi phí/lỗi mạng hoặc bị coi là ranh giới bảo mật duy nhất.
+| Nên cân nhắc khi | Chưa cần dùng khi |
+| --- | --- |
+| Cần đại diện cho object khác để kiểm soát quyền truy cập, khởi tạo trễ, cache hoặc giao tiếp từ xa. | Object đã rẻ và an toàn để gọi trực tiếp; proxy chỉ thêm một lớp forwarding không có chính sách cụ thể. |
+| Client nên giữ cùng `Subject` interface trong khi quyền/lifecycle nằm ở lớp trung gian. | Proxy che latency, lỗi mạng hoặc dữ liệu cache cũ; hoặc bị xem là cơ chế authorization duy nhất. |
 
 
 
@@ -54,23 +57,26 @@ Conceptual: `Proxy` và `RealSubject` cùng `Subject`; proxy kiểm soát việc
 
 Chọn Proxy khi muốn giữ cùng contract nhưng kiểm soát lazy loading, cache, remote access hoặc quyền. Cache cần key đúng, TTL/invalidation và xử lý lỗi; proxy mạng phải làm lộ latency/failure. Không xem proxy ở tầng ứng dụng là cơ chế authorization duy nhất nếu server/backend không kiểm tra quyền.
 
-## So sánh với pattern gần
+## 🔍 So sánh với pattern gần
 
-Decorator chủ yếu thêm trách nhiệm; Proxy kiểm soát lifecycle/access; Adapter đổi interface.
+| Pattern | Interface so với object gốc | Mục đích chính |
+| --- | --- | --- |
+| Proxy | Thường giữ cùng interface. | Đại diện object để kiểm soát truy cập/lifecycle. |
+| Decorator | Giữ cùng interface. | Bổ sung trách nhiệm/hành vi cho object. |
+| Adapter | Chuyển sang interface khác. | Làm API không tương thích sử dụng được với client. |
 
-## Mẹo áp dụng trong PHP
+## 💡 Mẹo áp dụng trong PHP
 
 Giữ contract, làm lộ chi phí IO khi phù hợp; authorization vẫn phải enforce phía server.
 
 
-## Tự kiểm tra
+## ✅ Tự kiểm tra
 
-1. Phần nào của yêu cầu có khả năng thay đổi?
-2. Client còn phụ thuộc vào chi tiết cụ thể nào?
-3. Ai sở hữu lựa chọn, trạng thái và vòng đời? Điều gì xảy ra khi lỗi hoặc không có implementation phù hợp?
-4. Một giải pháp đơn giản hơn có đáp ứng được nhu cầu hiện tại không?
+1. Object nào được đại diện, và điều gì khiến lời gọi cần bị kiểm soát?
+2. Proxy có giữ cùng `Subject` contract và chuyển tiếp đúng kết quả/lỗi không?
+3. Cache invalidation, chi phí IO và kiểm tra quyền ở server/backend đã được xử lý chưa?
 
-## Tài liệu tham khảo
+## 📚 Tài liệu tham khảo
 
-- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*.
+- Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, GoF catalog p. 207 (Proxy Intent).
 - [Refactoring.Guru — Proxy](https://refactoring.guru/design-patterns/proxy).

@@ -1,8 +1,8 @@
-# Facade
+# 🧩 Facade
 
-> **Nhóm GoF:** Structural · **Ý định:** Cung cấp điểm gọi cấp cao cho một subsystem nhiều bước.
+> **Nhóm GoF:** Structural · **GoF Intent:** Cung cấp interface thống nhất cho một tập interface trong subsystem; interface cấp cao này giúp subsystem dễ sử dụng hơn.
 
-## Bài toán và mô hình tư duy
+## 🧠 Bài toán và mô hình tư duy
 
 **Mô hình tư duy:** Facade cung cấp operation cấp cao; subsystem services giữ logic riêng; client chỉ cần biết facade cho use case phổ biến.
 
@@ -10,11 +10,13 @@
 
 Cách trực tiếp là để mọi client gọi subsystem theo đúng thứ tự và tự xử lý chi tiết từng bước. Facade cung cấp một use case cấp cao; client cần thao tác sâu vẫn có thể gọi subsystem.
 
-## Cấu trúc và vai trò
+## 🧩 Cấu trúc và vai trò
 
-- Facade cung cấp operation cấp cao
-- subsystem services giữ logic riêng
-- client chỉ cần biết facade cho use case phổ biến.
+| Thành phần | Trách nhiệm |
+| --- | --- |
+| `Facade` | Định nghĩa thao tác cấp cao và gọi các interface trong subsystem. |
+| Subsystem | Giữ logic/chức năng riêng; không bị thay thế bởi Facade. |
+| Client | Dùng Facade cho luồng phổ biến, hoặc gọi subsystem trực tiếp khi cần thao tác chi tiết. |
 
 ```mermaid
 flowchart LR
@@ -24,11 +26,11 @@ flowchart LR
 
 Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và quan hệ thực tế.
 
-## Luồng hoạt động
+## 🔁 Luồng hoạt động
 
 Client gọi facade → facade điều phối subsystem theo thứ tự → tổng hợp kết quả hoặc lỗi.
 
-## Ví dụ trong repository
+## 🧪 Ví dụ trong repository
 
 ### Mô hình hóa bằng tình huống
 
@@ -37,13 +39,12 @@ Client gọi facade → facade điều phối subsystem theo thứ tự → tổ
 - [Conceptual](Conceptual/index.php) minh họa cấu trúc cốt lõi.
 - [Practical](Practical/index.php) đặt pattern vào ngữ cảnh ứng dụng. Đây là ví dụ học tập; không đồng nghĩa với giải pháp production hoàn chỉnh.
 
-## Khi nên dùng
+## 🧭 Dấu hiệu áp dụng và nguy cơ over-engineering
 
-Checkout, khởi tạo SDK hoặc use case cần phối hợp nhiều service.
-
-## Khi không nên dùng và đánh đổi
-
-Facade trở thành God object hoặc API duy nhất cản trở use case cần kiểm soát chi tiết.
+| Nên cân nhắc khi | Chưa cần dùng khi |
+| --- | --- |
+| Client thường phải gọi nhiều interface của subsystem theo một luồng; cần một API cấp cao dễ dùng hơn. | Subsystem đã có API đơn giản, hoặc chỉ một client gọi một thao tác trực tiếp. |
+| Có thể gom điều phối mà vẫn để nghiệp vụ trong các service/domain thích hợp. | Facade dần thành God Object, chứa mọi use case hoặc ngăn client dùng chức năng subsystem cần thiết. |
 
 
 
@@ -55,23 +56,26 @@ Conceptual: `Facade` gom chuỗi lời gọi tới `Subsystem1/2`, client không
 
 Dùng Facade để tạo entry point theo use case, không biến nó thành nơi chứa toàn bộ nghiệp vụ. Client vẫn có thể dùng subsystem trực tiếp nếu cần thao tác chuyên biệt. Facade cần phản ánh lỗi từng bước và trạng thái hoàn tất thật; output mô phỏng không được trình bày như tải/chuyển đổi thành công.
 
-## So sánh với pattern gần
+## 🔍 So sánh với pattern gần
 
-Adapter làm tương thích interface; Facade làm API subsystem dễ dùng; Mediator điều phối đồng nghiệp.
+| Pattern | Chọn khi |
+| --- | --- |
+| Facade | Cần một API cấp cao để client dùng subsystem dễ hơn. |
+| Adapter | Interface của một class không khớp interface mà client cần. |
+| Mediator | Một tập colleague cần phối hợp tương tác và giảm phụ thuộc trực tiếp lẫn nhau. |
 
-## Mẹo áp dụng trong PHP
+## 💡 Mẹo áp dụng trong PHP
 
 Chia facade theo use case, để nghiệp vụ đúng domain/service, không nhồi toàn bộ logic.
 
 
-## Tự kiểm tra
+## ✅ Tự kiểm tra
 
-1. Phần nào của yêu cầu có khả năng thay đổi?
-2. Client còn phụ thuộc vào chi tiết cụ thể nào?
-3. Ai sở hữu lựa chọn, trạng thái và vòng đời? Điều gì xảy ra khi lỗi hoặc không có implementation phù hợp?
-4. Một giải pháp đơn giản hơn có đáp ứng được nhu cầu hiện tại không?
+1. Facade có thực sự tạo interface cấp cao hơn, dễ dùng hơn cho subsystem không?
+2. Phần nào thuộc điều phối lời gọi, phần nào phải ở subsystem/service nghiệp vụ?
+3. Client có còn đường dùng trực tiếp subsystem cho nhu cầu đặc thù không?
 
-## Tài liệu tham khảo
+## 📚 Tài liệu tham khảo
 
-- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*.
+- Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, GoF catalog p. 185 (Facade Intent).
 - [Refactoring.Guru — Facade](https://refactoring.guru/design-patterns/facade).

@@ -1,8 +1,8 @@
-# Composite
+# 🧩 Composite
 
-> **Nhóm GoF:** Structural · **Ý định:** Dùng cùng abstraction để thao tác node đơn và nhóm trong cây.
+> **Nhóm GoF:** Structural · **GoF Intent:** Ghép object thành cây biểu diễn quan hệ toàn thể–bộ phận, để client xử lý object đơn và nhóm object thống nhất.
 
-## Bài toán và mô hình tư duy
+## 🧠 Bài toán và mô hình tư duy
 
 **Mô hình tư duy:** Component khai báo thao tác; Leaf xử lý node cuối; Composite chứa Component con và tổng hợp thao tác đệ quy.
 
@@ -10,11 +10,14 @@
 
 Cách trực tiếp là client tự kiểm tra từng node là leaf hay nhóm rồi đệ quy qua children. Composite đặt thao tác đệ quy vào node nhóm và cho client gọi cùng contract.
 
-## Cấu trúc và vai trò
+## 🧩 Cấu trúc và vai trò
 
-- Component khai báo thao tác
-- Leaf xử lý node cuối
-- Composite chứa Component con và tổng hợp thao tác đệ quy.
+| Thành phần | Trách nhiệm |
+| --- | --- |
+| `Component` | Định nghĩa thao tác chung; API quản lý children tùy thiết kế. |
+| `Leaf` | Node cuối, thực hiện thao tác mà không có children. |
+| `Composite` | Giữ `Component` con và tổng hợp/ủy quyền thao tác đệ quy. |
+| Client | Gọi qua `Component`, không tự duyệt cây hay phân nhánh theo loại node. |
 
 ```mermaid
 flowchart LR
@@ -25,11 +28,11 @@ flowchart LR
 
 Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và quan hệ thực tế.
 
-## Luồng hoạt động
+## 🔁 Luồng hoạt động
 
 Client gọi cùng một contract → Leaf xử lý trực tiếp hoặc Composite chuyển tiếp xuống children.
 
-## Ví dụ trong repository
+## 🧪 Ví dụ trong repository
 
 ### Mô hình hóa bằng tình huống
 
@@ -38,13 +41,12 @@ Client gọi cùng một contract → Leaf xử lý trực tiếp hoặc Composi
 - [Conceptual](Conceptual/index.php) minh họa cấu trúc cốt lõi.
 - [Practical](Practical/index.php) đặt pattern vào ngữ cảnh ứng dụng. Đây là ví dụ học tập; không đồng nghĩa với giải pháp production hoàn chỉnh.
 
-## Khi nên dùng
+## 🧭 Dấu hiệu áp dụng và nguy cơ over-engineering
 
-Thư mục, menu, cây UI, biểu thức hoặc nhóm quyền phân cấp.
-
-## Khi không nên dùng và đánh đổi
-
-Leaf và container có hành vi khác hẳn; interface ép leaf có thao tác children vô nghĩa.
+| Nên cân nhắc khi | Chưa cần dùng khi |
+| --- | --- |
+| Có cấu trúc part-whole đệ quy và cùng phép toán cần áp dụng cho node đơn lẫn nhóm. | Dữ liệu phẳng hoặc thao tác trên leaf và group hoàn toàn khác nhau. |
+| Client thường tự phân nhánh `Leaf`/`Composite` rồi duyệt children. | Interface chung ép Leaf phải có thao tác children vô nghĩa hoặc làm type safety yếu đi. |
 
 
 
@@ -56,23 +58,26 @@ Conceptual: `Component` thống nhất thao tác; `Leaf` xử lý đơn; `Compos
 
 Dùng Composite khi cấu trúc đệ quy và client cần xử lý node đơn/nhóm qua cùng thao tác. Quyết định quan trọng là contract chung có bao gồm thao tác quản lý con hay chỉ operation nghiệp vụ; API “transparent” dễ dùng nhưng có thể tạo phương thức vô nghĩa ở leaf. Xác định kiểu dữ liệu kết quả của leaf và composite nhất quán.
 
-## So sánh với pattern gần
+## 🔍 So sánh với pattern gần
 
-Decorator bọc một component để thêm hành vi; Composite quản lý nhiều con và cấu trúc cây.
+| Pattern | Cấu trúc | Chọn khi |
+| --- | --- | --- |
+| Composite | Một node có thể chứa nhiều node con trong cây. | Cần thao tác thống nhất trên leaf và nhóm. |
+| Decorator | Một object bọc một component cùng interface. | Cần thêm trách nhiệm cho object, không tạo part-whole tree. |
+| Visitor | Một operation đi qua các loại node trong object structure. | Cần thêm operations trên cấu trúc tương đối ổn định. |
 
-## Mẹo áp dụng trong PHP
+## 💡 Mẹo áp dụng trong PHP
 
 Chặn chu kỳ/self-child, xác định thứ tự duyệt và hành vi với node rỗng.
 
 
-## Tự kiểm tra
+## ✅ Tự kiểm tra
 
-1. Phần nào của yêu cầu có khả năng thay đổi?
-2. Client còn phụ thuộc vào chi tiết cụ thể nào?
-3. Ai sở hữu lựa chọn, trạng thái và vòng đời? Điều gì xảy ra khi lỗi hoặc không có implementation phù hợp?
-4. Một giải pháp đơn giản hơn có đáp ứng được nhu cầu hiện tại không?
+1. Có quan hệ part-whole đệ quy thật sự, hay chỉ là collection phẳng?
+2. Leaf và Composite có cùng ý nghĩa cho operation chung không?
+3. API quản lý children có đặt trên `Component` hay chỉ trên `Composite`; lựa chọn đó có ép Leaf nhận method vô nghĩa không?
 
-## Tài liệu tham khảo
+## 📚 Tài liệu tham khảo
 
-- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*.
+- Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, GoF catalog p. 163 (Composite Intent).
 - [Refactoring.Guru — Composite](https://refactoring.guru/design-patterns/composite).
