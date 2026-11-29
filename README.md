@@ -1,12 +1,21 @@
-# Design Patterns trong PHP
+# 🧩 Design Patterns trong PHP
 
-> **Học 23 Design Pattern GoF bằng PHP 8** — từ ý tưởng, cấu trúc class đến ví dụ có thể chạy và chỉnh sửa.
+> **23 GoF Design Patterns · PHP 8+ · Ví dụ chạy độc lập**
+>
+> Học cách nhận diện bài toán, hiểu cấu trúc và thử từng Design Pattern qua ví dụ PHP ngắn gọn — từ mô hình `Conceptual` đến tình huống `Practical`.
 
-Mỗi pattern có một trang lý thuyết riêng để giải thích bài toán, cách mô hình hóa, lúc nên hoặc không nên áp dụng, và cách phân biệt với pattern gần nhất. Đi tiếp từ `Conceptual` để nắm cấu trúc cốt lõi, rồi xem `Practical` để hiểu cách pattern xuất hiện trong một tình huống cụ thể.
+[![PHP 8+](https://img.shields.io/badge/PHP-8%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![Design Patterns](https://img.shields.io/badge/GoF-23%20patterns-2563EB)](#danh-muc-pattern)
+[![PSR-12](https://img.shields.io/badge/code%20style-PSR--12-4B8BBE)](https://www.php-fig.org/psr/psr-12/)
 
-> Đây là repository phục vụ học tập, không phải thư viện production. Một số ví dụ chỉ mô phỏng API hoặc rút gọn logic để làm nổi bật Design Pattern.
+Mỗi pattern có trang hướng dẫn riêng về vấn đề cần giải quyết, cách mô hình hóa, trade-off và cách phân biệt với pattern gần nhất. Bắt đầu với `Conceptual` để nắm cấu trúc cốt lõi, sau đó khám phá `Practical` để xem pattern trong một tình huống cụ thể.
 
-## Bắt đầu nhanh
+> 📚 Repository này dành cho học tập, không phải thư viện production. Một số ví dụ mô phỏng API hoặc rút gọn logic để làm rõ Design Pattern.
+
+**[Bắt đầu nhanh](#bat-dau-nhanh)** · **[Lộ trình học](#lo-trinh-hoc)** · **[Danh mục pattern](#danh-muc-pattern)** · **[Lưu ý an toàn](#gioi-han-an-toan)**
+
+<a id="bat-dau-nhanh"></a>
+## 🚀 Bắt đầu nhanh
 
 ### Yêu cầu
 
@@ -32,7 +41,8 @@ composer codestyle:check
 
 `composer codestyle:fix` chạy PHP_CodeSniffer để tự động sửa một số lỗi định dạng. Hãy xem lại thay đổi sau khi chạy.
 
-## Lộ trình học
+<a id="lo-trinh-hoc"></a>
+## 🗺️ Lộ trình học
 
 1. Mở trang `README.md` của pattern để hiểu vấn đề, cấu trúc, luồng hoạt động và đánh đổi.
 2. Đọc `Conceptual/index.php` để nhận diện các participant và cách chúng phối hợp.
@@ -46,54 +56,65 @@ src/tqt97/<Pattern>/
 └── Practical/index.php      # Ví dụ theo ngữ cảnh ứng dụng
 ```
 
-## Danh mục 23 Design Pattern
+<a id="danh-muc-pattern"></a>
+## 📚 Danh mục 23 Design Pattern
 
-### Creational — khởi tạo đối tượng
+Chọn một nhóm để khám phá:
 
-| Pattern | Ý tưởng chính |
-| --- | --- |
-| [Abstract Factory](src/tqt97/AbstractFactory/README.md) | Tạo các họ đối tượng tương thích qua một factory abstraction. |
-| [Builder](src/tqt97/Builder/README.md) | Xây object phức tạp theo từng bước có tên và kiểm soát invariant. |
-| [Factory Method](src/tqt97/FactoryMethod/README.md) | Để lớp con quyết định product mà workflow của lớp cha sử dụng. |
-| [Prototype](src/tqt97/Prototype/README.md) | Tạo object bằng cách clone một prototype đã cấu hình. |
-| [Singleton](src/tqt97/Singleton/README.md) | Giới hạn instance trong một scope và cung cấp điểm truy cập dùng chung. |
+**[Creational](#creational)** · **[Structural](#structural)** · **[Behavioral](#behavioral)**
 
-### Structural — tổ chức và kết hợp đối tượng
+> Cột **Ví dụ ứng dụng** minh họa những tình huống pattern có thể phù hợp; cách triển khai cụ thể còn tùy kiến trúc và yêu cầu của dự án.
 
-| Pattern | Ý tưởng chính |
-| --- | --- |
-| [Adapter](src/tqt97/Adapter/README.md) | Chuyển interface của thành phần có sẵn sang contract client cần. |
-| [Bridge](src/tqt97/Bridge/README.md) | Tách abstraction khỏi implementation để hai chiều mở rộng độc lập. |
-| [Composite](src/tqt97/Composite/README.md) | Xử lý node đơn và nhóm node qua cùng một abstraction dạng cây. |
-| [Decorator](src/tqt97/Decorator/README.md) | Bổ sung hành vi bằng cách bọc object theo từng instance. |
-| [Facade](src/tqt97/Facade/README.md) | Cung cấp điểm gọi đơn giản cho một hệ thống con phức tạp. |
-| [Flyweight](src/tqt97/Flyweight/README.md) | Chia sẻ intrinsic state để giảm bộ nhớ cho nhiều object tương tự. |
-| [Proxy](src/tqt97/Proxy/README.md) | Đứng trước object thật để kiểm soát truy cập, khởi tạo hoặc giao tiếp. |
+<a id="creational"></a>
+### 🏗️ Creational — khởi tạo đối tượng
 
-### Behavioral — phối hợp và phân chia hành vi
+| Pattern | Cốt lõi | Ví dụ ứng dụng |
+| --- | --- | --- |
+| [Abstract Factory](src/tqt97/AbstractFactory/README.md) | Tạo các họ sản phẩm liên quan mà không phụ thuộc lớp cụ thể. | Tạo bộ nút và hộp thoại đồng nhất cho từng nền tảng. |
+| [Builder](src/tqt97/Builder/README.md) | Tách quy trình dựng object phức tạp khỏi biểu diễn cuối cùng. | Dựng báo cáo với các phần tùy chọn và kiểm tra dữ liệu bắt buộc. |
+| [Factory Method](src/tqt97/FactoryMethod/README.md) | Khai báo điểm tạo sản phẩm để lớp con quyết định lớp cụ thể. | Framework để trang con chọn loại nút cần tạo. |
+| [Prototype](src/tqt97/Prototype/README.md) | Tạo object mới bằng cách sao chép một object mẫu đã cấu hình. | Nhân bản campaign email mẫu rồi chỉnh nội dung riêng. |
+| [Singleton](src/tqt97/Singleton/README.md) | Đảm bảo một instance duy nhất trong phạm vi xác định và cung cấp điểm truy cập đến nó. | Chia sẻ một registry trong vòng đời application container. |
 
-| Pattern | Ý tưởng chính |
-| --- | --- |
-| [Chain of Responsibility](src/tqt97/ChainOfResponsibility/README.md) | Chuyển request qua handler cho đến khi được xử lý hoặc dừng. |
-| [Command](src/tqt97/Command/README.md) | Đóng gói request thành object để trì hoãn, lưu, xếp hàng hoặc hoàn tác. |
-| [Interpreter](src/tqt97/Interpreter/README.md) | Biểu diễn grammar nhỏ thành cây expression có thể đánh giá. |
-| [Iterator](src/tqt97/Iterator/README.md) | Duyệt collection mà không để lộ cấu trúc lưu trữ. |
-| [Mediator](src/tqt97/Mediator/README.md) | Điều phối giao tiếp để giảm phụ thuộc trực tiếp giữa các object. |
-| [Memento](src/tqt97/Memento/README.md) | Lưu và khôi phục snapshot mà không đưa state vào API của caretaker. |
-| [Observer](src/tqt97/Observer/README.md) | Thông báo cho subscriber khi subject phát sự kiện hoặc đổi state. |
-| [State](src/tqt97/State/README.md) | Thay đổi hành vi theo state hiện tại và các transition hợp lệ. |
-| [Strategy](src/tqt97/Strategy/README.md) | Thay thế các thuật toán cùng mục đích qua một contract. |
-| [Template Method](src/tqt97/TemplateMethod/README.md) | Giữ skeleton thuật toán và cho lớp con tùy biến một số bước. |
-| [Visitor](src/tqt97/Visitor/README.md) | Thêm operation lên cấu trúc element mà không đặt logic đó vào từng element. |
+<a id="structural"></a>
+### 🧱 Structural — tổ chức và kết hợp đối tượng
 
-## Yêu cầu riêng của một số ví dụ
+| Pattern | Cốt lõi | Ví dụ ứng dụng |
+| --- | --- | --- |
+| [Adapter](src/tqt97/Adapter/README.md) | Chuyển interface sẵn có sang contract mà client mong đợi. | Tích hợp thư viện cũ trả Fahrenheit vào hệ thống dùng Celsius. |
+| [Bridge](src/tqt97/Bridge/README.md) | Tách abstraction khỏi implementation để hai phía thay đổi độc lập. | Kết hợp nhiều loại điều khiển từ xa với TV hoặc radio. |
+| [Composite](src/tqt97/Composite/README.md) | Tổ chức object thành cây và xử lý node đơn, nhóm qua cùng interface. | Tính kích thước file hoặc tổng kích thước thư mục. |
+| [Decorator](src/tqt97/Decorator/README.md) | Gắn thêm hành vi cho object bằng các wrapper có cùng interface. | Bổ sung nén và mã hóa cho luồng đọc/ghi dữ liệu. |
+| [Facade](src/tqt97/Facade/README.md) | Cung cấp interface đơn giản để điều phối một hệ thống con. | Điều phối xác thực giỏ hàng, tồn kho và thanh toán khi checkout. |
+| [Flyweight](src/tqt97/Flyweight/README.md) | Chia sẻ state dùng chung giữa nhiều object, giữ state riêng bên ngoài. | Hiển thị lượng lớn cây bằng dữ liệu loài được chia sẻ. |
+| [Proxy](src/tqt97/Proxy/README.md) | Đại diện cho object khác để kiểm soát cách truy cập nó. | Tải chi tiết hóa đơn khi cần và kiểm tra quyền trước khi đọc. |
+
+<a id="behavioral"></a>
+### 🔄 Behavioral — phối hợp và phân chia hành vi
+
+| Pattern | Cốt lõi | Ví dụ ứng dụng |
+| --- | --- | --- |
+| [Chain of Responsibility](src/tqt97/ChainOfResponsibility/README.md) | Chuyển request qua chuỗi handler; mỗi handler xử lý hoặc chuyển tiếp. | Middleware lần lượt xác thực, giới hạn tần suất rồi phân quyền HTTP request. |
+| [Command](src/tqt97/Command/README.md) | Đóng gói request thành object để gọi, xếp hàng hoặc ghi nhận thực thi. | Worker xử lý command gửi email sau khi giao diện tạo yêu cầu. |
+| [Interpreter](src/tqt97/Interpreter/README.md) | Biểu diễn grammar thành cấu trúc có thể diễn giải trên một context. | Phân tích bộ lọc đơn hàng như `total > 100 AND status = 'paid'`. |
+| [Iterator](src/tqt97/Iterator/README.md) | Duyệt tuần tự các phần tử mà không để lộ cách collection lưu trữ. | Duyệt kết quả đơn hàng phân trang từ database. |
+| [Mediator](src/tqt97/Mediator/README.md) | Tập trung điều phối tương tác giữa các object liên quan. | Form đặt chuyến bay cập nhật giá và chỗ khi ngày bay thay đổi. |
+| [Memento](src/tqt97/Memento/README.md) | Chụp và khôi phục state mà không làm lộ chi tiết nội bộ của object. | Lưu lịch sử snapshot để hỗ trợ undo trong trình soạn thảo. |
+| [Observer](src/tqt97/Observer/README.md) | Thông báo các subscriber khi subject đổi state hoặc phát sự kiện. | Khi đơn được xác nhận, cập nhật kho và gửi thông báo. |
+| [State](src/tqt97/State/README.md) | Đóng gói hành vi phụ thuộc state và các chuyển đổi hợp lệ. | Quản lý vòng đời đơn hàng từ chờ thanh toán đến hoàn tất hoặc hủy. |
+| [Strategy](src/tqt97/Strategy/README.md) | Đóng gói các thuật toán có thể thay thế qua cùng một contract. | Chọn cách tính phí giao hàng tiêu chuẩn hoặc giao nhanh. |
+| [Template Method](src/tqt97/TemplateMethod/README.md) | Cố định khung thuật toán, cho phép lớp con tùy biến một số bước. | Importer giữ quy trình chung nhưng dùng parser riêng cho CSV và XML. |
+| [Visitor](src/tqt97/Visitor/README.md) | Tách operation khỏi các element trong cấu trúc object ổn định. | Thêm export SQL hoặc tính metrics trên các node của AST. |
+
+## ⚙️ Yêu cầu riêng của một số ví dụ
 
 - `Command/Practical`: cần extension SQLite3, quyền ghi trong thư mục và Internet để lấy dữ liệu IMDb. Cấu trúc trang bên ngoài có thể thay đổi.
 - `Proxy/Practical`: cần kết nối Internet.
 - `ChainOfResponsibility/Practical` và `TemplateMethod/Practical`: cần terminal tương tác và extension `readline`. Không nhập mật khẩu thật; ví dụ hiển thị nội dung đã gõ.
 - `Observer/Practical` và `Mediator/Practical`: xóa log cũ rồi tạo lại `log.txt`. Hãy sao lưu log cần giữ trước khi chạy.
 
-## Giới hạn và lưu ý an toàn
+<a id="gioi-han-an-toan"></a>
+## 🛡️ Giới hạn và lưu ý an toàn
 
 - `Strategy/Practical` mô phỏng callback thanh toán; không xác minh chữ ký hoặc trạng thái với nhà cung cấp.
 - `FactoryMethod/Practical` không gọi API mạng xã hội và không gửi credential thật.
@@ -104,12 +125,12 @@ src/tqt97/<Pattern>/
 - `ChainOfResponsibility/Practical` dùng tài khoản giả lập; mật khẩu được hash, nhưng terminal vẫn hiển thị ký tự nhập.
 - `Command/Practical` dùng SQLite cục bộ và allow-list khi deserialize; chỉ dùng database do chính ví dụ tạo.
 
-## Công nghệ và cấu hình
+## 🧰 Công nghệ và cấu hình
 
 - PHP 8+
 - Composer chỉ quản lý công cụ kiểm tra coding style; các ví dụ hiện chạy độc lập và chưa tổ chức class theo PSR-4 autoload.
 - Namespace của các ví dụ: `tqt97\`.
 
-## Tác giả
+## 👋 Tác giả
 
 **TuanTQ** · [GitHub @tqt97](https://github.com/tqt97)
