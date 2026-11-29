@@ -1,8 +1,8 @@
-# Chain of Responsibility
+# 🔄 Chain of Responsibility
 
-> **Nhóm GoF:** Behavioral · **Ý định:** Cho yêu cầu đi qua handler, mỗi handler xử lý hoặc chuyển tiếp.
+> **Nhóm GoF:** Behavioral · **GoF Intent:** Giảm phụ thuộc giữa bên gửi request và bên nhận bằng cách cho nhiều object cơ hội xử lý; nối các receiver thành chuỗi và chuyển request cho đến khi một object xử lý nó.
 
-## Bài toán và mô hình tư duy
+## 🧠 Bài toán và mô hình tư duy
 
 **Mô hình tư duy:** Handler khai báo xử lý/liên kết; ConcreteHandler xử lý hoặc chuyển tiếp; client dựng chuỗi và định nghĩa fallback.
 
@@ -10,11 +10,14 @@
 
 Cách trực tiếp là một controller chứa danh sách điều kiện authenticate, giới hạn request và phân quyền. Chain tách từng quyết định thành handler có thể dừng hoặc chuyển tiếp; đổi lại luồng phụ thuộc thứ tự chuỗi.
 
-## Cấu trúc và vai trò
+## 🧩 Cấu trúc và vai trò
 
-- Handler khai báo xử lý/liên kết
-- ConcreteHandler xử lý hoặc chuyển tiếp
-- client dựng chuỗi và định nghĩa fallback.
+| Thành phần | Trách nhiệm |
+| --- | --- |
+| `Handler` | Khai báo thao tác xử lý và liên kết tới handler kế tiếp. |
+| `ConcreteHandler` | Xử lý request hoặc chuyển tiếp nếu không nhận xử lý. |
+| Client/configuration | Lắp chuỗi theo thứ tự và quy định fallback khi request đi hết chuỗi. |
+| Sender | Gửi request vào chuỗi mà không cần biết receiver cuối cùng. |
 
 ```mermaid
 flowchart LR
@@ -25,26 +28,25 @@ flowchart LR
 
 Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và quan hệ thực tế.
 
-## Luồng hoạt động
+## 🔁 Luồng hoạt động
 
 Client gửi yêu cầu đầu chuỗi → từng handler chọn xử lý/dừng/chuyển tiếp → kết quả hoặc fallback.
 
-## Ví dụ trong repository
+## 🧪 Ví dụ trong repository
 
 ### Mô hình hóa bằng tình huống
 
-HTTP request đi qua authenticate → rate limit → authorize → controller; mỗi middleware có quyền dừng request hoặc chuyển tiếp kèm request đã cập nhật.
+Một HTTP request đi qua middleware xác thực → giới hạn tần suất → phân quyền; mỗi bước có thể từ chối và dừng request, hoặc chuyển request đã cập nhật cho bước tiếp theo. Đây là biến thể pipeline: một request có thể được nhiều middleware xử lý; trong mô hình GoF, request thường tiếp tục cho đến khi một handler nhận xử lý.
 
 - [Conceptual](Conceptual/index.php) minh họa cấu trúc cốt lõi.
 - [Practical](Practical/index.php) đặt pattern vào ngữ cảnh ứng dụng. Đây là ví dụ học tập; không đồng nghĩa với giải pháp production hoàn chỉnh.
 
-## Khi nên dùng
+## 🧭 Dấu hiệu áp dụng và nguy cơ over-engineering
 
-Middleware, nhiều bước kiểm tra, hỗ trợ theo cấp hoặc fallback handler.
-
-## Khi không nên dùng và đánh đổi
-
-Tất cả bước phải chạy theo pipeline bắt buộc; yêu cầu không được bỏ lọt.
+| Nên cân nhắc khi | Chưa cần dùng khi |
+| --- | --- |
+| Sender không biết receiver nào xử lý; một trong nhiều handler có thể nhận request hoặc từ chối và dừng. | Mọi bước đều bắt buộc chạy theo cùng một pipeline; gọi tuần tự tường minh có thể dễ hiểu hơn. |
+| Có fallback theo mức độ cụ thể, như hỗ trợ cấp 1 chuyển lên cấp 2 nếu không xử lý được. | Chuỗi handler không có thứ tự/fallback rõ; request có thể lọt qua hoặc bị xử lý lặp. |
 
 
 
@@ -56,23 +58,27 @@ Conceptual: `Handler` định nghĩa liên kết/chuyển tiếp; `AbstractHandl
 
 Chọn Chain khi một yêu cầu có thể được xử lý bởi một handler trong tập có thứ tự hoặc bị từ chối ở một bước. Nếu mọi bước bắt buộc phải chạy, pipeline tường minh dễ hiểu hơn. Luôn định nghĩa kết quả khi hết chuỗi, thứ tự đăng ký, khả năng short-circuit và cách quan sát handler nào đã từ chối.
 
-## So sánh với pattern gần
+## 🔍 So sánh với pattern gần
 
-Decorator nối wrapper quanh cùng hành vi; Chain chọn handler/điểm dừng cho request.
+| Pattern | Chọn khi |
+| --- | --- |
+| Chain of Responsibility | Một handler có thể nhận xử lý request; nếu không thì chuyển tiếp đến handler kế tiếp. |
+| Middleware/Pipeline | Mỗi bước đều xử lý request theo thứ tự và thường chuyển kết quả cho bước sau. |
+| Decorator | Các wrapper đều bọc cùng object để thêm hành vi, không phải cạnh tranh nhận request. |
+| Mediator | Cần điều phối tương tác giữa nhiều colleague, không phải chuyển một request dọc chuỗi handler. |
 
-## Mẹo áp dụng trong PHP
+## 💡 Mẹo áp dụng trong PHP
 
 Định nghĩa rõ continue/stop/fallback, thứ tự và cách quan sát handler đã chạy.
 
 
-## Tự kiểm tra
+## ✅ Tự kiểm tra
 
-1. Phần nào của yêu cầu có khả năng thay đổi?
-2. Client còn phụ thuộc vào chi tiết cụ thể nào?
-3. Ai sở hữu lựa chọn, trạng thái và vòng đời? Điều gì xảy ra khi lỗi hoặc không có implementation phù hợp?
-4. Một giải pháp đơn giản hơn có đáp ứng được nhu cầu hiện tại không?
+1. Một handler sẽ nhận xử lý request, hay mọi bước phải chạy như pipeline bắt buộc?
+2. Chuỗi kết thúc thế nào nếu không handler nào nhận request: fallback, lỗi hay bỏ qua?
+3. Thứ tự handler có ảnh hưởng quyền hạn hoặc kết quả không, và có test cho thứ tự đó chưa?
 
-## Tài liệu tham khảo
+## 📚 Tài liệu tham khảo
 
-- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*.
+- Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, GoF catalog p. 223 (Chain of Responsibility Intent).
 - [Refactoring.Guru — ChainOfResponsibility](https://refactoring.guru/design-patterns/chain-of-responsibility).

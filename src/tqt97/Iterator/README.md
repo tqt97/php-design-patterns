@@ -1,8 +1,8 @@
-# Iterator
+# 🔄 Iterator
 
-> **Nhóm GoF:** Behavioral · **Ý định:** Duyệt collection mà không để lộ cấu trúc lưu trữ.
+> **Nhóm GoF:** Behavioral · **GoF Intent:** Cung cấp cách truy cập tuần tự các phần tử của aggregate object mà không để lộ cách biểu diễn bên trong nó.
 
-## Bài toán và mô hình tư duy
+## 🧠 Bài toán và mô hình tư duy
 
 **Mô hình tư duy:** Iterator giữ vị trí duyệt; Aggregate tạo iterator; client duyệt qua protocol thay vì truy cập representation.
 
@@ -10,11 +10,13 @@
 
 Cách trực tiếp là client truy cập array/index hoặc tự biết collection đang đọc từ file, cây hay database. Iterator chuẩn hóa thao tác next/current và che cơ chế lưu trữ.
 
-## Cấu trúc và vai trò
+## 🧩 Cấu trúc và vai trò
 
-- Iterator giữ vị trí duyệt
-- Aggregate tạo iterator
-- client duyệt qua protocol thay vì truy cập representation.
+| Thành phần | Trách nhiệm |
+| --- | --- |
+| `Iterator` | Giữ trạng thái duyệt; cung cấp cách đọc phần tử hiện tại và tiến tới phần tử kế tiếp. |
+| `Aggregate` | Tạo/cung cấp iterator cho các phần tử của nó. |
+| Client | Duyệt qua protocol, không truy cập trực tiếp array, node, cursor hoặc representation. |
 
 ```mermaid
 flowchart LR
@@ -24,11 +26,11 @@ flowchart LR
 
 Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và quan hệ thực tế.
 
-## Luồng hoạt động
+## 🔁 Luồng hoạt động
 
 Client tạo iterator → kiểm tra current/valid và tiến next → kết thúc khi collection cạn.
 
-## Ví dụ trong repository
+## 🧪 Ví dụ trong repository
 
 ### Mô hình hóa bằng tình huống
 
@@ -37,13 +39,12 @@ Client tạo iterator → kiểm tra current/valid và tiến next → kết th�
 - [Conceptual](Conceptual/index.php) minh họa cấu trúc cốt lõi.
 - [Practical](Practical/index.php) đặt pattern vào ngữ cảnh ứng dụng. Đây là ví dụ học tập; không đồng nghĩa với giải pháp production hoàn chỉnh.
 
-## Khi nên dùng
+## 🧭 Dấu hiệu áp dụng và nguy cơ over-engineering
 
-Collection lớn, stream, DB cursor hoặc nhiều cấu trúc dùng chung traversal API.
-
-## Khi không nên dùng và đánh đổi
-
-foreach đã đủ; vòng đời resource, mutation hoặc lazy one-shot gây bất ngờ.
+| Nên cân nhắc khi | Chưa cần dùng khi |
+| --- | --- |
+| Client cần traversal API thống nhất cho array, cây, stream hoặc dữ liệu phân trang mà không biết cách lưu trữ. | `foreach`/`IteratorAggregate` hoặc generator đã thể hiện cách duyệt rõ ràng; iterator riêng không thêm abstraction hữu ích. |
+| Cần traversal state riêng hoặc lazy access, ví dụ DB cursor. | Resource không được đóng khi duyệt hết/dừng sớm, hoặc semantics snapshot/live view không được xác định. |
 
 
 
@@ -55,23 +56,27 @@ Conceptual: `WordsCollection` cung cấp iterator riêng `AlphabeticalOrderItera
 
 Dùng Iterator khi muốn nhiều cách duyệt hoặc che cấu trúc lưu trữ. PHP `foreach` với `Iterator`/`IteratorAggregate` thường đủ; generator phù hợp luồng một chiều, ít state. Làm rõ iterator có snapshot hay nhìn thấy thay đổi collection, và hành vi khi file lỗi hoặc không mở được.
 
-## So sánh với pattern gần
+## 🔍 So sánh với pattern gần
 
-Generator là cách tạo Iterator trong PHP; Visitor thêm operations lên cấu trúc.
+| Cách tiếp cận | Chọn khi |
+| --- | --- |
+| `foreach` trên `Iterator`/`IteratorAggregate` | Cần traversal chuẩn của một collection; thường là lựa chọn đơn giản nhất trong PHP. |
+| Generator | Cần tạo luồng tuần tự/lazy một chiều mà không giữ toàn bộ kết quả trong bộ nhớ. |
+| Iterator tùy chỉnh | Cần traversal state, nhiều cách duyệt hoặc che representation/resource đặc thù. |
+| Visitor | Cần thêm operation trên các loại node; không phải để điều khiển cách duyệt collection. |
 
-## Mẹo áp dụng trong PHP
+## 💡 Mẹo áp dụng trong PHP
 
 Quy định snapshot/live view, exhaustion, đóng cursor và tránh N+1.
 
 
-## Tự kiểm tra
+## ✅ Tự kiểm tra
 
-1. Phần nào của yêu cầu có khả năng thay đổi?
-2. Client còn phụ thuộc vào chi tiết cụ thể nào?
-3. Ai sở hữu lựa chọn, trạng thái và vòng đời? Điều gì xảy ra khi lỗi hoặc không có implementation phù hợp?
-4. Một giải pháp đơn giản hơn có đáp ứng được nhu cầu hiện tại không?
+1. Iterator đang ẩn cấu trúc lưu trữ nào và có thật sự cần iterator riêng thay vì `foreach`/generator không?
+2. Iterator là snapshot hay nhìn thấy thay đổi của aggregate trong lúc duyệt?
+3. Ai đóng cursor/file khi duyệt hết, bị dừng sớm hoặc xảy ra exception?
 
-## Tài liệu tham khảo
+## 📚 Tài liệu tham khảo
 
-- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*.
+- Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, GoF catalog p. 257 (Iterator Intent).
 - [Refactoring.Guru — Iterator](https://refactoring.guru/design-patterns/iterator).

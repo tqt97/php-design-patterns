@@ -1,8 +1,8 @@
-# Command
+# 🔄 Command
 
-> **Nhóm GoF:** Behavioral · **Ý định:** Đóng gói yêu cầu thành object để gọi trễ, xếp hàng, ghi nhận hoặc undo.
+> **Nhóm GoF:** Behavioral · **GoF Intent:** Đóng gói request thành object để tham số hóa client bằng request khác nhau, xếp hàng/ghi log request và hỗ trợ thao tác có thể hoàn tác.
 
-## Bài toán và mô hình tư duy
+## 🧠 Bài toán và mô hình tư duy
 
 **Mô hình tư duy:** Command giữ receiver/tham số; Receiver thực thi nghiệp vụ; Invoker quyết định lúc gọi; client tạo command.
 
@@ -10,12 +10,15 @@
 
 Cách trực tiếp là truyền callback tùy ý cho queue hoặc nhét logic vào nút bấm. Command đặt yêu cầu và dữ liệu thành object có contract, giúp invoker lưu hoặc trì hoãn nó.
 
-## Cấu trúc và vai trò
+## 🧩 Cấu trúc và vai trò
 
-- Command giữ receiver/tham số
-- Receiver thực thi nghiệp vụ
-- Invoker quyết định lúc gọi
-- client tạo command.
+| Thành phần | Trách nhiệm |
+| --- | --- |
+| `Command` | Khai báo thao tác thực thi. |
+| `ConcreteCommand` | Giữ `Receiver` và dữ liệu cần thiết cho request. |
+| `Receiver` | Thực hiện nghiệp vụ thật; không phải queue hay nút bấm. |
+| `Invoker` | Gọi/lưu command mà không cần biết chi tiết nghiệp vụ của receiver. |
+| Client | Tạo command và nối command với receiver. |
 
 ```mermaid
 flowchart LR
@@ -26,11 +29,11 @@ flowchart LR
 
 Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và quan hệ thực tế.
 
-## Luồng hoạt động
+## 🔁 Luồng hoạt động
 
 Client tạo command → invoker lưu/xếp hàng/thực thi → command gọi receiver → kết quả được ghi nhận.
 
-## Ví dụ trong repository
+## 🧪 Ví dụ trong repository
 
 ### Mô hình hóa bằng tình huống
 
@@ -39,13 +42,12 @@ Nút gửi email tạo `SendEmailCommand`; worker chạy sau, ghi trạng thái 
 - [Conceptual](Conceptual/index.php) minh họa cấu trúc cốt lõi.
 - [Practical](Practical/index.php) đặt pattern vào ngữ cảnh ứng dụng. Đây là ví dụ học tập; không đồng nghĩa với giải pháp production hoàn chỉnh.
 
-## Khi nên dùng
+## 🧭 Dấu hiệu áp dụng và nguy cơ over-engineering
 
-Job queue, toolbar, retry, audit hay undo/redo.
-
-## Khi không nên dùng và đánh đổi
-
-Chỉ gọi một hàm đồng bộ đơn giản và không cần lưu/trì hoãn yêu cầu.
+| Nên cân nhắc khi | Chưa cần dùng khi |
+| --- | --- |
+| Request cần được lưu, xếp lịch, ghi log, retry hoặc hoàn tác độc lập với nơi khởi tạo. | Chỉ gọi một hàm đồng bộ, không cần lưu hay trì hoãn; command class chỉ thêm ceremony. |
+| Invoker cần thao tác trên nhiều loại request qua cùng một interface. | Command được serialize nhưng payload/version/trust boundary không được kiểm soát, hoặc retry không idempotent. |
 
 
 
@@ -57,23 +59,26 @@ Conceptual: `Command` đóng gói yêu cầu; `Invoker` gọi nó; `Receiver` ch
 
 Dùng Command khi cần trì hoãn, xếp hàng, ghi audit hoặc retry. Nếu command được serialize, dữ liệu phải versioned và chỉ deserialize nguồn tin cậy/allow-list; không lưu object tùy ý. Retry chỉ an toàn khi thao tác idempotent hoặc có deduplication key; undo cần lưu đủ thông tin bù trừ, không chỉ tên command.
 
-## So sánh với pattern gần
+## 🔍 So sánh với pattern gần
 
-Strategy chọn thuật toán; Command là một yêu cầu cụ thể có thể lưu/phát đi; Memento chụp state.
+| Pattern | Đóng gói điều gì? | Chọn khi |
+| --- | --- | --- |
+| Command | Một request cụ thể cùng dữ liệu cần thực thi. | Cần queue, log, trì hoãn, retry hoặc undo request. |
+| Strategy | Một thuật toán trong họ thuật toán thay thế được. | Cần đổi cách tính toán nhưng không lưu request như một hành động. |
+| Memento | Snapshot state của object. | Cần khôi phục state trước đó, không phải phát lại hành động. |
 
-## Mẹo áp dụng trong PHP
+## 💡 Mẹo áp dụng trong PHP
 
 Version payload, thiết kế retry idempotent, xác định lỗi và ý nghĩa undo.
 
 
-## Tự kiểm tra
+## ✅ Tự kiểm tra
 
-1. Phần nào của yêu cầu có khả năng thay đổi?
-2. Client còn phụ thuộc vào chi tiết cụ thể nào?
-3. Ai sở hữu lựa chọn, trạng thái và vòng đời? Điều gì xảy ra khi lỗi hoặc không có implementation phù hợp?
-4. Một giải pháp đơn giản hơn có đáp ứng được nhu cầu hiện tại không?
+1. Request có cần tồn tại như dữ liệu sau khi client tạo nó không (queue, log, retry hoặc undo)?
+2. `Invoker`, `Command` và `Receiver` có trách nhiệm tách biệt, hay command đang chứa toàn bộ nghiệp vụ?
+3. Retry có idempotent/deduplicated không; undo có đủ thông tin để hoàn tác tác động không?
 
-## Tài liệu tham khảo
+## 📚 Tài liệu tham khảo
 
-- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*.
+- Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, GoF catalog p. 233 (Command Intent).
 - [Refactoring.Guru — Command](https://refactoring.guru/design-patterns/command).

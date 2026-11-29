@@ -1,8 +1,8 @@
-# Memento
+# 🔄 Memento
 
-> **Nhóm GoF:** Behavioral · **Ý định:** Lưu snapshot để originator có thể khôi phục trạng thái mà vẫn giữ encapsulation.
+> **Nhóm GoF:** Behavioral · **GoF Intent:** Không vi phạm encapsulation, chụp và đưa state nội bộ của object ra ngoài để sau này object có thể được khôi phục về state đó.
 
-## Bài toán và mô hình tư duy
+## 🧠 Bài toán và mô hình tư duy
 
 **Mô hình tư duy:** Originator sở hữu state và snapshot; Caretaker lưu Memento nhưng không đọc nội dung; restore do originator thực hiện.
 
@@ -10,11 +10,13 @@
 
 Cách trực tiếp là cho caretaker đọc và ghi mọi field của originator để sao lưu, làm lộ invariant nội bộ. Memento để originator tạo snapshot và chỉ cung cấp caretaker API quản lý lịch sử.
 
-## Cấu trúc và vai trò
+## 🧩 Cấu trúc và vai trò
 
-- Originator sở hữu state và snapshot
-- Caretaker lưu Memento nhưng không đọc nội dung
-- restore do originator thực hiện.
+| Thành phần | Trách nhiệm |
+| --- | --- |
+| `Originator` | Sở hữu state, tạo `Memento` và tự khôi phục từ memento. |
+| `Memento` | Lưu snapshot nhưng không cho caretaker đọc/sửa state bên trong. |
+| `Caretaker` | Giữ/sắp xếp/xóa memento mà không diễn giải snapshot. |
 
 ```mermaid
 flowchart LR
@@ -24,11 +26,11 @@ flowchart LR
 
 Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và quan hệ thực tế.
 
-## Luồng hoạt động
+## 🔁 Luồng hoạt động
 
 Originator tạo snapshot → caretaker lưu → khi cần, trả snapshot để originator khôi phục.
 
-## Ví dụ trong repository
+## 🧪 Ví dụ trong repository
 
 ### Mô hình hóa bằng tình huống
 
@@ -37,13 +39,12 @@ Editor lưu snapshot nội dung trước thao tác lớn; undo gửi snapshot v�
 - [Conceptual](Conceptual/index.php) minh họa cấu trúc cốt lõi.
 - [Practical](Practical/index.php) đặt pattern vào ngữ cảnh ứng dụng. Đây là ví dụ học tập; không đồng nghĩa với giải pháp production hoàn chỉnh.
 
-## Khi nên dùng
+## 🧭 Dấu hiệu áp dụng và nguy cơ over-engineering
 
-Undo editor, draft, checkpoint hoặc snapshot cấu hình.
-
-## Khi không nên dùng và đánh đổi
-
-Cần audit/event log bền vững; state quá lớn/nhạy cảm hoặc schema hay đổi.
+| Nên cân nhắc khi | Chưa cần dùng khi |
+| --- | --- |
+| Cần undo/checkpoint một snapshot và Originator phải kiểm soát cách lưu/khôi phục state riêng. | Cần audit trail hoặc lịch sử sự kiện bền vững có thể phát lại; event log/outbox phù hợp hơn. |
+| Caretaker chỉ cần lưu memento opaque, không đọc nội dung. | Snapshot quá lớn, chứa dữ liệu nhạy cảm hoặc schema đổi thường xuyên mà không có giới hạn/versioning. |
 
 
 
@@ -55,23 +56,26 @@ Conceptual: `Originator` tự tạo/khôi phục snapshot; `Caretaker` lưu `Mem
 
 Dùng Memento khi cần undo/version mà không cho caretaker sửa nội bộ object. Cân nhắc kích thước snapshot, giới hạn lịch sử, dữ liệu nhạy cảm và schema khi lưu lâu dài. Với state lớn, delta/event log có thể tiết kiệm hơn nhưng cần logic replay và migration.
 
-## So sánh với pattern gần
+## 🔍 So sánh với pattern gần
 
-Command lưu hành động; Memento lưu trạng thái; có thể phối hợp cả hai.
+| Pattern | Lưu lại | Chọn khi |
+| --- | --- | --- |
+| Memento | Snapshot state nội bộ do Originator tạo. | Cần khôi phục object về trạng thái trước đó mà không lộ state cho Caretaker. |
+| Command | Request/hành động cần thực thi. | Cần queue/log/retry hoặc hoàn tác bằng thao tác bù trừ. |
+| Event log | Chuỗi sự kiện bền vững. | Cần audit, phát lại state hoặc tích hợp nhiều consumer. |
 
-## Mẹo áp dụng trong PHP
+## 💡 Mẹo áp dụng trong PHP
 
 Quy định deep copy, giới hạn history, bảo vệ dữ liệu và version snapshot.
 
 
-## Tự kiểm tra
+## ✅ Tự kiểm tra
 
-1. Phần nào của yêu cầu có khả năng thay đổi?
-2. Client còn phụ thuộc vào chi tiết cụ thể nào?
-3. Ai sở hữu lựa chọn, trạng thái và vòng đời? Điều gì xảy ra khi lỗi hoặc không có implementation phù hợp?
-4. Một giải pháp đơn giản hơn có đáp ứng được nhu cầu hiện tại không?
+1. `Originator` có tự tạo và khôi phục snapshot để giữ quyền kiểm soát invariant không?
+2. `Caretaker` có thể lưu/khôi phục memento mà không đọc hoặc sửa nội dung không?
+3. Kích thước, giới hạn history, dữ liệu nhạy cảm và compatibility của snapshot đã được xử lý chưa?
 
-## Tài liệu tham khảo
+## 📚 Tài liệu tham khảo
 
-- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*.
+- Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, GoF catalog p. 283 (Memento Intent).
 - [Refactoring.Guru — Memento](https://refactoring.guru/design-patterns/memento).

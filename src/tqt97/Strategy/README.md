@@ -1,8 +1,8 @@
-# Strategy
+# 🔄 Strategy
 
-> **Nhóm GoF:** Behavioral · **Ý định:** Hoán đổi thuật toán cùng mục đích qua một hợp đồng chung.
+> **Nhóm GoF:** Behavioral · **GoF Intent:** Định nghĩa một họ thuật toán, đóng gói riêng và làm chúng thay thế được cho nhau; cho phép thuật toán biến đổi độc lập với client sử dụng nó.
 
-## Bài toán và mô hình tư duy
+## 🧠 Bài toán và mô hình tư duy
 
 **Mô hình tư duy:** Strategy là contract thuật toán; ConcreteStrategy triển khai biến thể; Context giữ dữ liệu chung và ủy quyền.
 
@@ -10,11 +10,14 @@
 
 Cách trực tiếp là nhiều nơi lặp `switch` để chọn thuật toán và tự chạy từng nhánh. Strategy gom phần thực thi theo contract; composition root chọn implementation, còn client dùng abstraction.
 
-## Cấu trúc và vai trò
+## 🧩 Cấu trúc và vai trò
 
-- Strategy là contract thuật toán
-- ConcreteStrategy triển khai biến thể
-- Context giữ dữ liệu chung và ủy quyền.
+| Thành phần | Trách nhiệm |
+| --- | --- |
+| `Strategy` | Định nghĩa contract chung cho một họ thuật toán. |
+| `ConcreteStrategy` | Hiện thực một thuật toán có thể thay thế cho các strategy khác. |
+| `Context` | Giữ dữ liệu cần thiết và ủy quyền thuật toán qua `Strategy`. |
+| Client/composition root | Chọn strategy; phần thực thi không rải switch chọn biến thể. |
 
 ```mermaid
 flowchart LR
@@ -25,11 +28,11 @@ flowchart LR
 
 Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và quan hệ thực tế.
 
-## Luồng hoạt động
+## 🔁 Luồng hoạt động
 
 Client/config chọn strategy → Context gọi qua interface → strategy trả kết quả.
 
-## Ví dụ trong repository
+## 🧪 Ví dụ trong repository
 
 ### Mô hình hóa bằng tình huống
 
@@ -40,13 +43,12 @@ Checkout nhận `ShippingStrategy`; `StandardShipping` và `ExpressShipping` tí
 
 > **Lưu ý:** Ví dụ thanh toán chỉ mô phỏng callback để minh họa cách thay Strategy. Nó không xác minh dữ liệu với cổng thanh toán và không được dùng để xử lý giao dịch thật.
 
-## Khi nên dùng
+## 🧭 Dấu hiệu áp dụng và nguy cơ over-engineering
 
-Pricing, tax, shipping, payment hoặc sorting nhiều biến thể.
-
-## Khi không nên dùng và đánh đổi
-
-Không cần tạo Strategy nếu chỉ có một thuật toán ổn định, hoặc các biến thể quá nhỏ để đáng có contract/lớp riêng. Nhiều nhánh chọn thuật toán bị lặp trong các client thường là dấu hiệu để gom lựa chọn vào một composition root và ủy quyền phần thực thi cho Strategy.
+| Nên cân nhắc khi | Chưa cần dùng khi |
+| --- | --- |
+| Có nhiều thuật toán cùng mục đích/contract, và muốn thay chúng theo cấu hình hoặc lúc chạy. | Chỉ có một thuật toán ổn định, hoặc biến thể chỉ khác một dòng không có ý nghĩa riêng. |
+| Nhiều client lặp switch để chọn cách tính; có thể gom quyết định tại một composition root. | Strategy class chỉ chuyển tiếp tới một hàm hoặc việc chọn vẫn bị lặp ở mọi nơi. |
 
 
 
@@ -58,23 +60,26 @@ Conceptual: `Context` giữ `Strategy` và ủy quyền thuật toán. Practical
 
 Strategy phù hợp khi có nhiều thuật toán thay thế cùng contract, và lựa chọn có thể cấu hình hoặc thay lúc chạy. Các nhánh chọn thuật toán lặp ở nhiều client là tín hiệu gom điểm lựa chọn; một nhánh nhỏ, ổn định chưa cần lớp riêng. Tách phần chọn strategy khỏi phần thực thi và xác định fallback khi không hỗ trợ.
 
-## So sánh với pattern gần
+## 🔍 So sánh với pattern gần
 
-State là lifecycle và có chuyển trạng thái; Template Method dùng kế thừa thay cho composition.
+| Pattern | Nguồn gốc khác biệt | Chọn khi |
+| --- | --- | --- |
+| Strategy | Thuật toán được chọn bên ngoài context. | Cần hoán đổi cách thực hiện cùng một mục tiêu. |
+| State | State nội bộ của object và transition lifecycle. | Hành vi object tự đổi theo state hiện tại. |
+| Template Method | Một số bước lớp con override trong skeleton cố định. | Thứ tự thuật toán phải giữ nguyên và biến thể phù hợp với inheritance. |
 
-## Mẹo áp dụng trong PHP
+## 💡 Mẹo áp dụng trong PHP
 
 Inject strategy, đặt chọn lựa ở composition/config, quy định fallback và contract input/output.
 
 
-## Tự kiểm tra
+## ✅ Tự kiểm tra
 
-1. Phần nào của yêu cầu có khả năng thay đổi?
-2. Client còn phụ thuộc vào chi tiết cụ thể nào?
-3. Ai sở hữu lựa chọn, trạng thái và vòng đời? Điều gì xảy ra khi lỗi hoặc không có implementation phù hợp?
-4. Một giải pháp đơn giản hơn có đáp ứng được nhu cầu hiện tại không?
+1. Các biến thể có cùng mục đích và có thể tuân theo cùng contract input/output không?
+2. Thành phần nào chọn strategy, và lựa chọn có cần thay lúc chạy không?
+3. Khác biệt có đủ lớn để đáng tạo strategy riêng; fallback khi không hỗ trợ là gì?
 
-## Tài liệu tham khảo
+## 📚 Tài liệu tham khảo
 
-- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*.
+- Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, GoF catalog p. 315 (Strategy Intent).
 - [Refactoring.Guru — Strategy](https://refactoring.guru/design-patterns/strategy).

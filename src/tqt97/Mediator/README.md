@@ -1,8 +1,8 @@
-# Mediator
+# 🔄 Mediator
 
-> **Nhóm GoF:** Behavioral · **Ý định:** Gom quy tắc tương tác của nhiều đồng nghiệp vào một coordinator.
+> **Nhóm GoF:** Behavioral · **GoF Intent:** Định nghĩa object đóng gói cách một tập object tương tác; giảm liên kết bằng cách ngăn chúng tham chiếu tường minh lẫn nhau và cho phép thay đổi cách tương tác độc lập.
 
-## Bài toán và mô hình tư duy
+## 🧠 Bài toán và mô hình tư duy
 
 **Mô hình tư duy:** Mediator điều phối colleagues; ConcreteMediator biết quy tắc tương tác; colleagues gửi sự kiện thay vì phụ thuộc chéo.
 
@@ -10,11 +10,13 @@
 
 Cách trực tiếp là component gọi trực tiếp mọi component liên quan, tạo phụ thuộc nhiều-nhiều. Mediator nhận thông báo và điều phối tương tác; cần tránh để nó thành nơi chứa toàn bộ logic.
 
-## Cấu trúc và vai trò
+## 🧩 Cấu trúc và vai trò
 
-- Mediator điều phối colleagues
-- ConcreteMediator biết quy tắc tương tác
-- colleagues gửi sự kiện thay vì phụ thuộc chéo.
+| Thành phần | Trách nhiệm |
+| --- | --- |
+| `Mediator` | Định nghĩa contract điều phối các tương tác. |
+| `ConcreteMediator` | Biết các colleague liên quan và điều phối phản ứng theo quy tắc. |
+| `Colleague` | Giữ trách nhiệm riêng, báo mediator thay vì tham chiếu trực tiếp colleague khác. |
 
 ```mermaid
 flowchart LR
@@ -24,11 +26,11 @@ flowchart LR
 
 Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và quan hệ thực tế.
 
-## Luồng hoạt động
+## 🔁 Luồng hoạt động
 
 Colleague báo mediator → mediator quyết định thành phần phản ứng → colleague cập nhật theo điều phối.
 
-## Ví dụ trong repository
+## 🧪 Ví dụ trong repository
 
 ### Mô hình hóa bằng tình huống
 
@@ -37,13 +39,12 @@ Trong form đặt chuyến bay, đổi ngày cập nhật giá và kiểm tra ch
 - [Conceptual](Conceptual/index.php) minh họa cấu trúc cốt lõi.
 - [Practical](Practical/index.php) đặt pattern vào ngữ cảnh ứng dụng. Đây là ví dụ học tập; không đồng nghĩa với giải pháp production hoàn chỉnh.
 
-## Khi nên dùng
+## 🧭 Dấu hiệu áp dụng và nguy cơ over-engineering
 
-Form nhiều trường, dialog, workflow hay chat room.
-
-## Khi không nên dùng và đánh đổi
-
-Hai object giao tiếp đơn giản; mediator bắt đầu ôm mọi nghiệp vụ thành God object.
+| Nên cân nhắc khi | Chưa cần dùng khi |
+| --- | --- |
+| Nhiều colleague tham chiếu/gọi lẫn nhau để điều phối; muốn gom quy tắc tương tác vào một coordinator. | Chỉ có hai object giao tiếp đơn giản; một lời gọi trực tiếp dễ hiểu hơn. |
+| Mediator có phạm vi theo feature/use case và colleague vẫn giữ nghiệp vụ riêng. | Mediator biết mọi chi tiết hoặc chứa mọi business rule, trở thành God Object. |
 
 
 
@@ -55,23 +56,27 @@ Conceptual: `ConcreteMediator` giữ tham chiếu các component và điều ph�
 
 Dùng Mediator khi quan hệ nhiều-nhiều khiến component phụ thuộc chéo. Nếu mediator biết mọi chi tiết và chứa mọi rule, nó thành God Object; chia theo use case hoặc domain event. Event async cần xác định thứ tự, lỗi subscriber, retry và tính nhất quán; event đồng bộ trong ví dụ không bảo đảm các thuộc tính đó.
 
-## So sánh với pattern gần
+## 🔍 So sánh với pattern gần
 
-Observer phát thông báo một-nhiều; Mediator quyết định điều phối tương tác giữa colleagues.
+| Pattern | Vai trò quan hệ | Chọn khi |
+| --- | --- | --- |
+| Mediator | Một coordinator điều phối nhiều colleague. | Quy tắc tương tác giữa các thành phần cần tập trung. |
+| Observer | Một subject thông báo cho nhiều subscriber khi state đổi. | Nguồn phát không cần quyết định logic tương tác chi tiết giữa subscriber. |
+| Facade | Một interface cấp cao đơn giản hóa subsystem cho client. | Chủ yếu cần đơn giản hóa điểm vào, không cần colleague giao tiếp qua mediator. |
+| Chain of Responsibility | Request đi qua handler theo thứ tự. | Cần chuyển request tới handler có thể xử lý, không điều phối peer-to-peer. |
 
-## Mẹo áp dụng trong PHP
+## 💡 Mẹo áp dụng trong PHP
 
 Chia mediator theo feature/use case; giữ domain logic ngoài coordinator.
 
 
-## Tự kiểm tra
+## ✅ Tự kiểm tra
 
-1. Phần nào của yêu cầu có khả năng thay đổi?
-2. Client còn phụ thuộc vào chi tiết cụ thể nào?
-3. Ai sở hữu lựa chọn, trạng thái và vòng đời? Điều gì xảy ra khi lỗi hoặc không có implementation phù hợp?
-4. Một giải pháp đơn giản hơn có đáp ứng được nhu cầu hiện tại không?
+1. Các colleague hiện phụ thuộc trực tiếp vào nhau theo những hướng nào?
+2. Mediator đang điều phối giao tiếp hay đã nhận luôn logic nghiệp vụ của các colleague?
+3. Event giữa colleague chạy đồng bộ hay bất đồng bộ; ai xử lý thứ tự, exception và vòng đời đăng ký?
 
-## Tài liệu tham khảo
+## 📚 Tài liệu tham khảo
 
-- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*.
+- Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, GoF catalog p. 273 (Mediator Intent).
 - [Refactoring.Guru — Mediator](https://refactoring.guru/design-patterns/mediator).
