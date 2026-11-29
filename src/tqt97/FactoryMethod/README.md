@@ -1,8 +1,8 @@
-# Factory Method
+# 🏗️ Factory Method
 
-> **Nhóm GoF:** Creational · **Ý định:** Để subclass quyết định product cụ thể tại điểm tạo đã định nghĩa.
+> **Nhóm GoF:** Creational · **GoF Intent:** Định nghĩa interface tạo object nhưng để lớp con quyết định class được khởi tạo, trì hoãn việc khởi tạo cho lớp con.
 
-## Bài toán và mô hình tư duy
+## 🧠 Bài toán và mô hình tư duy
 
 **Mô hình tư duy:** Creator định nghĩa factory method/workflow; ConcreteCreator chọn ConcreteProduct; client làm việc qua Product.
 
@@ -10,11 +10,15 @@
 
 Cách trực tiếp là Creator khởi tạo product cụ thể ngay trong workflow, khiến đổi product phải sửa lớp cha. Factory Method để lớp con chọn product trong khi giữ workflow chung.
 
-## Cấu trúc và vai trò
+## 🧩 Cấu trúc và vai trò
 
-- Creator định nghĩa factory method/workflow
-- ConcreteCreator chọn ConcreteProduct
-- client làm việc qua Product.
+| Thành phần | Trách nhiệm |
+| --- | --- |
+| `Product` | Interface sản phẩm mà workflow sử dụng. |
+| `ConcreteProduct` | Lớp sản phẩm cụ thể được tạo. |
+| `Creator` | Khai báo factory method và thường gọi method đó trong workflow chung. |
+| `ConcreteCreator` | Override factory method để trả về `ConcreteProduct`. |
+| Client | Dùng workflow/product abstraction, không chọn class concrete bên trong workflow. |
 
 ```mermaid
 flowchart LR
@@ -25,11 +29,11 @@ flowchart LR
 
 Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và quan hệ thực tế.
 
-## Luồng hoạt động
+## 🔁 Luồng hoạt động
 
 Client gọi workflow của Creator → factory method được override → workflow sử dụng product trừu tượng.
 
-## Ví dụ trong repository
+## 🧪 Ví dụ trong repository
 
 ### Mô hình hóa bằng tình huống
 
@@ -38,13 +42,12 @@ Framework định nghĩa vòng đời render chung; subclass của trang quyết
 - [Conceptual](Conceptual/index.php) minh họa cấu trúc cốt lõi.
 - [Practical](Practical/index.php) đặt pattern vào ngữ cảnh ứng dụng. Đây là ví dụ học tập; không đồng nghĩa với giải pháp production hoàn chỉnh.
 
-## Khi nên dùng
+## 🧭 Dấu hiệu áp dụng và nguy cơ over-engineering
 
-Framework plugin, exporter/notifier nhiều loại nhưng dùng chung workflow.
-
-## Khi không nên dùng và đánh đổi
-
-Một lựa chọn đơn giản có thể inject từ composition root; subclass chỉ để gọi constructor.
+| Nên cân nhắc khi | Chưa cần dùng khi |
+| --- | --- |
+| Lớp cha sở hữu workflow ổn định nhưng cần lớp con cung cấp loại product mà workflow sử dụng. | Loại product được chọn từ cấu hình/runtime bên ngoài và có thể inject bằng factory object đơn giản. |
+| Có điểm mở rộng kế thừa thực sự với nhiều Creator cụ thể. | Tạo subclass duy nhất chỉ để gọi constructor khác, không có workflow chung cần bảo toàn. |
 
 
 
@@ -56,23 +59,26 @@ Conceptual: `Creator` gọi factory method trong nghiệp vụ; `ConcreteCreator
 
 Factory Method phù hợp khi lớp cha sở hữu workflow nhưng lớp con quyết định product cụ thể. Nếu việc chọn loại nằm ở cấu hình/runtime bên ngoài và không cần kế thừa creator, factory object hoặc callable đơn giản hơn. Tránh tạo subclass chỉ để bọc một constructor duy nhất khi không có workflow chung cần mở rộng.
 
-## So sánh với pattern gần
+## 🔍 So sánh với pattern gần
 
-Abstract Factory tạo họ sản phẩm; Factory Method thường có một product; simple factory thường không phải GoF.
+| Pattern | Phạm vi tạo | Chọn khi |
+| --- | --- | --- |
+| Factory Method | Thường một product qua một điểm tạo trong workflow. | Subclass của Creator quyết định class product. |
+| Abstract Factory | Một họ nhiều product tương thích. | Client cần tạo các product đi cùng một biến thể. |
+| Simple Factory | Một điểm chọn product, thường không có Creator hierarchy. | Cần lựa chọn đơn giản ở composition root, không cần kế thừa workflow. |
 
-## Mẹo áp dụng trong PHP
+## 💡 Mẹo áp dụng trong PHP
 
 Chỉ dùng kế thừa khi có điểm mở rộng thật; cân nhắc factory object/DI.
 
 
-## Tự kiểm tra
+## ✅ Tự kiểm tra
 
-1. Phần nào của yêu cầu có khả năng thay đổi?
-2. Client còn phụ thuộc vào chi tiết cụ thể nào?
-3. Ai sở hữu lựa chọn, trạng thái và vòng đời? Điều gì xảy ra khi lỗi hoặc không có implementation phù hợp?
-4. Một giải pháp đơn giản hơn có đáp ứng được nhu cầu hiện tại không?
+1. Có workflow chung do `Creator` sở hữu và một điểm tạo nào lớp con cần quyết định không?
+2. Có một product qua interface, hay cần tạo nhiều product liên quan (trường hợp đó cân nhắc Abstract Factory)?
+3. Lựa chọn product thực sự thuộc subclass, hay nên được inject từ cấu hình/composition root?
 
-## Tài liệu tham khảo
+## 📚 Tài liệu tham khảo
 
-- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*.
+- Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, GoF catalog p. 107 (Factory Method Intent).
 - [Refactoring.Guru — FactoryMethod](https://refactoring.guru/design-patterns/factory-method).

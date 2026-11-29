@@ -1,8 +1,8 @@
-# Abstract Factory
+# 🏗️ Abstract Factory
 
-> **Nhóm GoF:** Creational · **Ý định:** Tạo một họ sản phẩm tương thích qua một factory abstraction.
+> **Nhóm GoF:** Creational · **GoF Intent:** Cung cấp interface để tạo các họ object có liên quan hoặc phụ thuộc nhau mà không chỉ định class cụ thể.
 
-## Bài toán và mô hình tư duy
+## 🧠 Bài toán và mô hình tư duy
 
 **Mô hình tư duy:** AbstractFactory khai báo phép tạo nhiều Product; ConcreteFactory tạo cả họ tương thích; Client dùng các Product qua interface.
 
@@ -10,11 +10,15 @@
 
 Cách trực tiếp là để client tự gọi constructor của từng widget, dễ trộn Button của Windows với Dialog của macOS. Factory gom quyết định theo họ và bảo đảm client chỉ nhận các contract tương thích.
 
-## Cấu trúc và vai trò
+## 🧩 Cấu trúc và vai trò
 
-- AbstractFactory khai báo phép tạo nhiều Product
-- ConcreteFactory tạo cả họ tương thích
-- Client dùng các Product qua interface.
+| Thành phần | Trách nhiệm |
+| --- | --- |
+| `AbstractFactory` | Khai báo phép tạo cho từng loại `AbstractProduct`. |
+| `ConcreteFactory` | Tạo một bộ `ConcreteProduct` cùng họ. |
+| `AbstractProduct` | Định nghĩa contract chung cho từng loại sản phẩm. |
+| `ConcreteProduct` | Hiện thực sản phẩm cụ thể trong một họ. |
+| `Client` | Dùng abstraction và chọn một factory để tránh trộn các họ. |
 
 ```mermaid
 flowchart LR
@@ -24,11 +28,11 @@ flowchart LR
 
 Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và quan hệ thực tế.
 
-## Luồng hoạt động
+## 🔁 Luồng hoạt động
 
 Client chọn một ConcreteFactory → tạo nhiều product cùng họ → phối hợp chúng qua abstract interfaces.
 
-## Ví dụ trong repository
+## 🧪 Ví dụ trong repository
 
 ### Mô hình hóa bằng tình huống
 
@@ -37,13 +41,12 @@ Ví dụ UI đa nền tảng: `WindowsFactory` tạo `WindowsButton` và `Window
 - [Conceptual](Conceptual/index.php) minh họa cấu trúc cốt lõi.
 - [Practical](Practical/index.php) đặt pattern vào ngữ cảnh ứng dụng. Đây là ví dụ học tập; không đồng nghĩa với giải pháp production hoàn chỉnh.
 
-## Khi nên dùng
+## 🧭 Dấu hiệu áp dụng và nguy cơ over-engineering
 
-UI kit theo OS, driver theo môi trường; các sản phẩm trong cùng họ cần phối hợp.
-
-## Khi không nên dùng và đánh đổi
-
-Không có nhiều họ hoặc các sản phẩm độc lập; thêm một loại product đòi cập nhật mọi factory.
+| Nên cân nhắc khi | Chưa cần dùng khi |
+| --- | --- |
+| Có nhiều họ sản phẩm; các loại product trong cùng họ phải tương thích và được chọn cùng một biến thể. | Chỉ có một product cần thay thế, hoặc các product độc lập nhau. Khi đó factory đơn giản/Factory Method có thể đủ. |
+| Client cần tạo cả bộ sản phẩm nhưng không nên phụ thuộc class cụ thể. | Họ sản phẩm ổn định, không có biến thể thực tế; tạo interface và factory cho mọi loại chỉ tăng boilerplate. |
 
 
 
@@ -55,23 +58,26 @@ Conceptual: `AbstractFactory` khai báo `createProductA/B`; `ConcreteFactory1/2`
 
 Chọn mẫu này khi tính đúng đắn phụ thuộc vào việc các sản phẩm được tạo cùng một biến thể. Nếu chỉ có một product cần thay thế, Factory Method thường nhẹ hơn. Khi thêm loại product mới, mọi factory phải được cập nhật; hãy cân nhắc chi phí đó so với lợi ích ngăn trộn các họ sản phẩm.
 
-## So sánh với pattern gần
+## 🔍 So sánh với pattern gần
 
-Factory Method thường tạo một product; Abstract Factory tạo cả họ sản phẩm.
+| Pattern | Chọn khi |
+| --- | --- |
+| Factory Method | Lớp con cần chọn một product trong workflow chung. |
+| Abstract Factory | Client cần một bộ nhiều product tương thích và cần chọn cả họ cùng lúc. |
+| Builder | Bài toán là dựng một product qua quy trình/bước, có thể tạo các representation khác nhau. |
 
-## Mẹo áp dụng trong PHP
+## 💡 Mẹo áp dụng trong PHP
 
 Chọn factory một lần ở composition root, truyền cùng instance để tránh trộn họ.
 
 
-## Tự kiểm tra
+## ✅ Tự kiểm tra
 
-1. Phần nào của yêu cầu có khả năng thay đổi?
-2. Client còn phụ thuộc vào chi tiết cụ thể nào?
-3. Ai sở hữu lựa chọn, trạng thái và vòng đời? Điều gì xảy ra khi lỗi hoặc không có implementation phù hợp?
-4. Một giải pháp đơn giản hơn có đáp ứng được nhu cầu hiện tại không?
+1. Có ít nhất hai họ sản phẩm, và các sản phẩm trong mỗi họ có cần tương thích với nhau không?
+2. Client có thể làm việc chỉ qua `AbstractProduct`, không tham chiếu lớp cụ thể không?
+3. Khi thêm một loại product mới, có chấp nhận cập nhật mọi factory hay nên đổi cách tổ chức không?
 
-## Tài liệu tham khảo
+## 📚 Tài liệu tham khảo
 
-- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*.
+- Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, GoF catalog p. 87 (Abstract Factory Intent).
 - [Refactoring.Guru — AbstractFactory](https://refactoring.guru/design-patterns/abstract-factory).

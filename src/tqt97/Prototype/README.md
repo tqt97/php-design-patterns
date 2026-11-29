@@ -1,8 +1,8 @@
-# Prototype
+# 🏗️ Prototype
 
-> **Nhóm GoF:** Creational · **Ý định:** Tạo object mới bằng clone từ prototype đã cấu hình.
+> **Nhóm GoF:** Creational · **GoF Intent:** Chỉ định loại object cần tạo bằng một instance nguyên mẫu, rồi tạo object mới bằng cách sao chép nguyên mẫu đó.
 
-## Bài toán và mô hình tư duy
+## 🧠 Bài toán và mô hình tư duy
 
 **Mô hình tư duy:** Prototype cung cấp clone; concrete prototype định nghĩa sao chép; client tùy biến bản sao sau khi clone.
 
@@ -10,11 +10,14 @@
 
 Cách trực tiếp là dựng lại object phức tạp từ đầu hoặc sao chép thủ công từng field ở nhiều nơi. Prototype gom quy tắc clone, nhưng phải quyết định rõ shallow/deep copy.
 
-## Cấu trúc và vai trò
+## 🧩 Cấu trúc và vai trò
 
-- Prototype cung cấp clone
-- concrete prototype định nghĩa sao chép
-- client tùy biến bản sao sau khi clone.
+| Thành phần | Trách nhiệm |
+| --- | --- |
+| `Prototype` | Khai báo thao tác sao chép object mẫu. |
+| `ConcretePrototype` | Sao chép dữ liệu và xử lý các quan hệ riêng của loại object đó. |
+| Client | Chọn prototype, clone rồi thiết lập dữ liệu riêng của bản sao. |
+| Bản sao | Có identity riêng; shallow/deep copy được quyết định theo ownership của dữ liệu. |
 
 ```mermaid
 flowchart LR
@@ -24,11 +27,11 @@ flowchart LR
 
 Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và quan hệ thực tế.
 
-## Luồng hoạt động
+## 🔁 Luồng hoạt động
 
 Client lấy prototype → clone → làm mới identity/state riêng → dùng object mới.
 
-## Ví dụ trong repository
+## 🧪 Ví dụ trong repository
 
 ### Mô hình hóa bằng tình huống
 
@@ -37,13 +40,12 @@ Hệ thống campaign clone một mẫu email đã có theme và layout, sau đ�
 - [Conceptual](Conceptual/index.php) minh họa cấu trúc cốt lõi.
 - [Practical](Practical/index.php) đặt pattern vào ngữ cảnh ứng dụng. Đây là ví dụ học tập; không đồng nghĩa với giải pháp production hoàn chỉnh.
 
-## Khi nên dùng
+## 🧭 Dấu hiệu áp dụng và nguy cơ over-engineering
 
-Template cấu hình phức tạp, biến thể gần giống nhau hoặc khởi tạo tốn kém.
-
-## Khi không nên dùng và đánh đổi
-
-Khởi tạo rẻ hoặc object giữ resource không thể sao chép đúng.
+| Nên cân nhắc khi | Chưa cần dùng khi |
+| --- | --- |
+| Nhiều object mới gần giống object mẫu đã cấu hình, hoặc dựng lại từ đầu tốn kém/dễ sai. | Object khởi tạo đơn giản; constructor/factory thường rõ hơn clone. |
+| Có quy tắc clone rõ cho identity, nested mutable object, back-reference và resource. | Object giữ socket/file/transaction hoặc shared mutable state mà không thể sao chép an toàn. |
 
 
 
@@ -55,23 +57,26 @@ Conceptual: `Prototype` khai báo clone; `ComponentWithBackReference` minh họa
 
 Dùng Prototype khi tạo object từ cấu hình mẫu rẻ hơn dựng lại hoặc số loại cấu hình mở rộng. `clone` mặc định trong PHP là shallow; object con vẫn có thể bị chia sẻ. Cài `__clone()` hoặc factory copy có chủ đích, rồi kiểm tra identity của các collaborator và back-reference.
 
-## So sánh với pattern gần
+## 🔍 So sánh với pattern gần
 
-Builder dựng theo bước; Prototype nhân bản trạng thái hiện có; Factory chọn loại tạo.
+| Pattern | Cách tạo object | Chọn khi |
+| --- | --- | --- |
+| Prototype | Sao chép instance mẫu đã cấu hình. | Nhiều object mới gần giống nhau hoặc mẫu tốn công dựng. |
+| Builder | Tạo Product qua các bước/representation. | Object cần quy trình dựng tường minh, không phải bản sao của instance đã có. |
+| Factory Method | Lớp con chọn class product cần khởi tạo. | Cần quyết định loại concrete product trong workflow của Creator. |
 
-## Mẹo áp dụng trong PHP
+## 💡 Mẹo áp dụng trong PHP
 
 Trong PHP xử lý __clone, nested mutable object, ID và tài nguyên ownership.
 
 
-## Tự kiểm tra
+## ✅ Tự kiểm tra
 
-1. Phần nào của yêu cầu có khả năng thay đổi?
-2. Client còn phụ thuộc vào chi tiết cụ thể nào?
-3. Ai sở hữu lựa chọn, trạng thái và vòng đời? Điều gì xảy ra khi lỗi hoặc không có implementation phù hợp?
-4. Một giải pháp đơn giản hơn có đáp ứng được nhu cầu hiện tại không?
+1. Tạo từ prototype có đơn giản/rẻ hơn dựng lại cấu hình này không?
+2. Object con, ID, back-reference và resource nào phải được sao chép mới thay vì dùng chung?
+3. Sau khi clone, invariant nào cần khôi phục trước khi object mới được đưa vào sử dụng?
 
-## Tài liệu tham khảo
+## 📚 Tài liệu tham khảo
 
-- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*.
+- Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, GoF catalog p. 117 (Prototype Intent).
 - [Refactoring.Guru — Prototype](https://refactoring.guru/design-patterns/prototype).

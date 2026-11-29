@@ -1,8 +1,8 @@
-# Singleton
+# 🏗️ Singleton
 
-> **Nhóm GoF:** Creational · **Ý định:** Giới hạn một instance trong một scope/lifetime được xác định.
+> **Nhóm GoF:** Creational · **GoF Intent:** Bảo đảm một class chỉ có một instance và cung cấp một điểm truy cập toàn cục tới instance đó.
 
-## Bài toán và mô hình tư duy
+## 🧠 Bài toán và mô hình tư duy
 
 **Mô hình tư duy:** Singleton quản lý instance và accessor trong một scope; consumer dùng nó thay constructor trực tiếp.
 
@@ -10,10 +10,13 @@
 
 Cách trực tiếp thường là tạo instance ở nhiều nơi; Singleton ngăn điều đó trong một process scope nhưng đổi lại tạo global access và dependency ẩn. Container singleton thường giữ lợi ích lifecycle mà vẫn inject được.
 
-## Cấu trúc và vai trò
+## 🧩 Cấu trúc và vai trò
 
-- Singleton quản lý instance và accessor trong một scope
-- consumer dùng nó thay constructor trực tiếp.
+| Thành phần | Trách nhiệm |
+| --- | --- |
+| `Singleton` class | Quản lý instance duy nhất trong scope được định nghĩa. |
+| Constructor/accessor | Hạn chế khởi tạo trực tiếp và cung cấp điểm truy cập dùng chung. |
+| Client | Lấy instance qua global access; trong ứng dụng hiện đại thường thay bằng dependency injection. |
 
 ```mermaid
 flowchart LR
@@ -23,11 +26,11 @@ flowchart LR
 
 Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và quan hệ thực tế.
 
-## Luồng hoạt động
+## 🔁 Luồng hoạt động
 
 Lần gọi đầu khởi tạo/đặt instance → các lần sau trong cùng scope nhận lại instance.
 
-## Ví dụ trong repository
+## 🧪 Ví dụ trong repository
 
 ### Mô hình hóa bằng tình huống
 
@@ -36,13 +39,12 @@ Trong một application container, cấu hình immutable được đăng ký m�
 - [Conceptual](Conceptual/index.php) minh họa cấu trúc cốt lõi.
 - [Practical](Practical/index.php) đặt pattern vào ngữ cảnh ứng dụng. Đây là ví dụ học tập; không đồng nghĩa với giải pháp production hoàn chỉnh.
 
-## Khi nên dùng
+## 🧭 Dấu hiệu áp dụng và nguy cơ over-engineering
 
-Tài nguyên thực sự duy nhất trong process với lifecycle rõ ràng.
-
-## Khi không nên dùng và đánh đổi
-
-Service/config/logger thông thường; cần test isolation; hệ thống nhiều process/máy.
+| Nên cân nhắc khi | Chưa cần dùng khi |
+| --- | --- |
+| Bất biến nghiệp vụ yêu cầu đúng một instance trong một scope cụ thể và có lý do rõ cho global access. | Chỉ muốn chia sẻ service/config/logger; DI container có thể quản lý một instance rồi inject. |
+| Có thể định nghĩa chính xác scope/lifetime (process, request, container). | Cần phối hợp nhiều process/máy, hoặc static state gây test pollution/ẩn dependency. |
 
 
 
@@ -54,23 +56,26 @@ Conceptual: `Singleton` giữ instance trong phạm vi static của process và 
 
 Chỉ dùng khi tính duy nhất là invariant thực sự và scope/lifecycle rõ. Static singleton làm dependency ẩn, test khó cô lập và không đồng bộ giữa process/worker; trong ứng dụng PHP chạy lâu, state còn có thể sống qua nhiều request. Ưu tiên container quản lý instance rồi inject dependency.
 
-## So sánh với pattern gần
+## 🔍 So sánh với pattern gần
 
-Flyweight có nhiều instance chia sẻ theo key; DI container singleton chỉ trong scope container.
+| Cách tiếp cận | Số instance / phạm vi | Chọn khi |
+| --- | --- | --- |
+| GoF Singleton | Một instance và global access do class cung cấp. | Tính duy nhất/global access là yêu cầu thật. |
+| DI container singleton | Một instance trong lifetime của container, được inject. | Muốn chia sẻ instance nhưng vẫn giữ dependency tường minh/testable. |
+| Flyweight | Nhiều instance theo key, chia sẻ state chung. | Có nhiều object tương tự; không phải chỉ một instance toàn cục. |
 
-## Mẹo áp dụng trong PHP
+## 💡 Mẹo áp dụng trong PHP
 
 Ưu tiên inject dependency; PHP static không đảm bảo singleton toàn distributed system.
 
 
-## Tự kiểm tra
+## ✅ Tự kiểm tra
 
-1. Phần nào của yêu cầu có khả năng thay đổi?
-2. Client còn phụ thuộc vào chi tiết cụ thể nào?
-3. Ai sở hữu lựa chọn, trạng thái và vòng đời? Điều gì xảy ra khi lỗi hoặc không có implementation phù hợp?
-4. Một giải pháp đơn giản hơn có đáp ứng được nhu cầu hiện tại không?
+1. Tính duy nhất cần áp dụng trong class, process, request, container hay toàn hệ thống phân tán?
+2. Có cần global access thật sự, hay có thể inject một instance do container quản lý?
+3. Static state có tồn tại qua nhiều request/worker và làm test hoặc reset khó không?
 
-## Tài liệu tham khảo
+## 📚 Tài liệu tham khảo
 
-- Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*.
+- Erich Gamma et al., *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, GoF catalog p. 127 (Singleton Intent).
 - [Refactoring.Guru — Singleton](https://refactoring.guru/design-patterns/singleton).
