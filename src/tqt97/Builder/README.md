@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Creational · **GoF Intent:** Tách quá trình xây dựng object phức tạp khỏi cách biểu diễn object, để cùng một quá trình có thể tạo các cách biểu diễn khác nhau.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Thay vì truyền một dãy tham số khó nhớ vào constructor, hãy dựng object qua các bước có tên; điểm `build()` kết thúc quá trình và có thể kiểm tra điều kiện cần thiết trước khi trả kết quả.
 
-**Mô hình tư duy:** Builder khai báo bước; ConcreteBuilder tích lũy trạng thái và tạo Product; Director tùy chọn định nghĩa quy trình dựng.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** `Builder` nêu các bước; `ConcreteBuilder` giữ dữ liệu trong lúc dựng; `build()` kiểm tra và trả `Product`. `Director` là tùy chọn, dùng khi cần tái sử dụng cùng một quy trình dựng.
 
 ### Trước khi dùng pattern
 
@@ -30,7 +32,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client cấu hình builder → các bước thu thập dữ liệu → build() kiểm tra invariant và trả Product.
+1. Client đặt các lựa chọn cần thiết qua những bước có tên.
+2. Builder thu thập dữ liệu và kiểm tra các điều kiện bắt buộc khi gọi `build()`.
+3. Nếu hợp lệ, builder trả object hoàn chỉnh; nếu thiếu dữ liệu, lỗi được báo tại bước dựng.
 
 ## 🧪 Ví dụ trong repository
 

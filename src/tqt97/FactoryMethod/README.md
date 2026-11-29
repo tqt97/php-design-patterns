@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Creational · **GoF Intent:** Định nghĩa interface tạo object nhưng để lớp con quyết định class được khởi tạo, trì hoãn việc khởi tạo cho lớp con.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Lớp cha giữ quy trình làm việc chung, nhưng dành một bước để lớp con chọn loại sản phẩm mà quy trình đó cần.
 
-**Mô hình tư duy:** Creator định nghĩa factory method/workflow; ConcreteCreator chọn ConcreteProduct; client làm việc qua Product.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** Workflow của `Creator` gọi một factory method; lớp con override bước đó để trả về `ConcreteProduct`. Workflow còn lại vẫn dùng `Product` chung.
 
 ### Trước khi dùng pattern
 
@@ -31,7 +33,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client gọi workflow của Creator → factory method được override → workflow sử dụng product trừu tượng.
+1. Client gọi workflow chung được định nghĩa trong `Creator`.
+2. Trong lúc chạy, workflow gọi factory method; lớp Creator cụ thể quyết định product nào được tạo.
+3. Workflow tiếp tục dùng product qua interface chung nên không cần biết class cụ thể.
 
 ## 🧪 Ví dụ trong repository
 

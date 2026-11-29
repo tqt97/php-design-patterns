@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Creational · **GoF Intent:** Chỉ định loại object cần tạo bằng một instance nguyên mẫu, rồi tạo object mới bằng cách sao chép nguyên mẫu đó.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Nếu object mới gần giống một object đã cấu hình, hãy sao chép mẫu đó rồi thay các phần khác nhau thay vì dựng lại từ đầu.
 
-**Mô hình tư duy:** Prototype cung cấp clone; concrete prototype định nghĩa sao chép; client tùy biến bản sao sau khi clone.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** Client chọn một prototype phù hợp, clone nó, rồi gán lại identity và dữ liệu riêng. Quy tắc clone phải nói rõ object con nào được sao chép và object nào được chia sẻ.
 
 ### Trước khi dùng pattern
 
@@ -29,7 +31,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client lấy prototype → clone → làm mới identity/state riêng → dùng object mới.
+1. Client chọn prototype đã có cấu hình gần với object cần tạo.
+2. Client clone prototype và đặt lại ID, liên kết hoặc state phải thuộc riêng về bản sao.
+3. Client dùng object mới; thay đổi state riêng của bản sao không được vô tình làm đổi mẫu hoặc bản sao khác.
 
 ## 🧪 Ví dụ trong repository
 

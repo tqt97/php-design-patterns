@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Creational · **GoF Intent:** Cung cấp interface để tạo các họ object có liên quan hoặc phụ thuộc nhau mà không chỉ định class cụ thể.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Chọn một bộ sản phẩm (ví dụ giao diện Windows hoặc macOS), rồi bảo đảm mọi thành phần được tạo ra đều thuộc cùng bộ.
 
-**Mô hình tư duy:** AbstractFactory khai báo phép tạo nhiều Product; ConcreteFactory tạo cả họ tương thích; Client dùng các Product qua interface.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** `AbstractFactory` khai báo cách tạo từng loại sản phẩm; `ConcreteFactory` tạo trọn một họ tương thích; client chỉ gọi các interface chung.
 
 ### Trước khi dùng pattern
 
@@ -30,7 +32,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Client chọn một ConcreteFactory → tạo nhiều product cùng họ → phối hợp chúng qua abstract interfaces.
+1. Client chọn factory ứng với biến thể cần dùng (ví dụ Windows).
+2. Factory đó tạo từng loại sản phẩm qua các interface chung.
+3. Client phối hợp các sản phẩm cùng họ mà không ghép nhầm sản phẩm của biến thể khác.
 
 ## 🧪 Ví dụ trong repository
 

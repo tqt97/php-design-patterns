@@ -2,9 +2,11 @@
 
 > **Nhóm GoF:** Creational · **GoF Intent:** Bảo đảm một class chỉ có một instance và cung cấp một điểm truy cập toàn cục tới instance đó.
 
-## 🧠 Bài toán và mô hình tư duy
+**Nói đơn giản:** Một nơi quản lý instance duy nhất trong phạm vi đã định và cho các client lấy lại instance đó; đây không tự động bảo đảm duy nhất giữa nhiều process hay máy chủ.
 
-**Mô hình tư duy:** Singleton quản lý instance và accessor trong một scope; consumer dùng nó thay constructor trực tiếp.
+## 🧠 Bài toán cần giải quyết
+
+**Cơ chế:** Class kiểm soát việc tạo instance và cung cấp accessor dùng chung. Phạm vi duy nhất phải được nêu rõ (chẳng hạn process hoặc container), vì static không đồng nghĩa với toàn hệ thống.
 
 ### Trước khi dùng pattern
 
@@ -28,7 +30,9 @@ Sơ đồ là khung khái niệm; đọc code để thấy các lời gọi và 
 
 ## 🔁 Luồng hoạt động
 
-Lần gọi đầu khởi tạo/đặt instance → các lần sau trong cùng scope nhận lại instance.
+1. Client yêu cầu instance qua accessor thay vì tự gọi constructor.
+2. Nếu scope chưa có instance, Singleton khởi tạo và lưu một instance.
+3. Các lần yêu cầu tiếp theo trong đúng scope đó nhận lại instance đã lưu.
 
 ## 🧪 Ví dụ trong repository
 
